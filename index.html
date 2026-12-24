@@ -1,644 +1,377 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>粵菲語音翻譯 | Cantonese-Filipino Translator</title>
-    <!-- 引入 Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- 引入 Google Fonts: Noto Sans TC & Inter -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', 'Noto Sans TC', sans-serif;
-            -webkit-tap-highlight-color: transparent;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-
-        /* 錄音時的脈衝光環動畫 */
-        @keyframes pulse-ring {
-            0% {
-                transform: scale(0.95);
-                opacity: 0.7;
-            }
-            50% {
-                transform: scale(1.35);
-                opacity: 0;
-            }
-            100% {
-                transform: scale(0.95);
-                opacity: 0;
-            }
-        }
-
-        .recording-ring {
-            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
-        }
-
-        /* 翻譯卡片出現的淡入上移動畫 */
-        @keyframes slide-up-fade {
-            0% {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .animate-card {
-            animation: slide-up-fade 0.35s ease-out forwards;
-        }
-
-        /* 簡單的載入點點動畫 */
-        @keyframes dot-bounce {
-            0%, 80%, 100% { transform: scale(0); }
-            40% { transform: scale(1); }
-        }
-        .dot-1 { animation: dot-bounce 1.4s infinite ease-in-out both; animation-delay: -0.32s; }
-        .dot-2 { animation: dot-bounce 1.4s infinite ease-in-out both; animation-delay: -0.16s; }
-        .dot-3 { animation: dot-bounce 1.4s infinite ease-in-out both; }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>粵菲語音翻譯（免Key版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+      overscroll-behavior: none;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { transform: scale(1.06); box-shadow: 0 0 0 24px rgba(239, 68, 68, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-pulse {
+      animation: pulse-ring 1.5s infinite cubic-bezier(0.215, 0.61, 0.355, 1);
+    }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-800 h-[100dvh] flex flex-col justify-between overflow-hidden">
+<body class="bg-slate-50 text-slate-800 h-screen flex flex-col justify-between items-center p-4 overflow-hidden">
 
-    <!-- 頂部標題列 -->
-    <header class="w-full px-5 py-4 bg-white/80 backdrop-blur-md border-b border-slate-200/70 flex items-center justify-between shrink-0 z-10">
-        <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-teal-500 flex items-center justify-center text-white shadow-sm">
-                <!-- 翻譯圖示 SVG -->
-                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
-                </svg>
-            </div>
-            <div>
-                <h1 class="text-base font-bold leading-tight text-slate-900">粵菲語音翻譯</h1>
-                <p class="text-[11px] font-medium text-slate-500">Cantonese ⇄ Filipino</p>
-            </div>
-        </div>
+  <!-- 頂部標題與離線常用語按鈕 -->
+  <header class="w-full max-w-md flex justify-between items-center pt-2 px-1">
+    <div>
+      <h1 class="text-xl font-bold text-slate-800 tracking-tight">粵菲語音翻譯</h1>
+      <p class="text-xs text-slate-500">免 API Key · 香港可用 · 內建離線語庫</p>
+    </div>
+    <button id="phrasebookBtn" class="flex items-center gap-1 text-xs font-medium bg-white border border-slate-200 text-slate-700 px-3 py-2 rounded-full shadow-sm active:scale-95 transition">
+      常用短語
+    </button>
+  </header>
 
-        <!-- 重播上次語音按鈕 -->
-        <button id="headerReplayBtn" class="p-2.5 rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200 active:scale-95 transition disabled:opacity-40 disabled:pointer-events-none" disabled title="重播上次翻譯">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-            </svg>
+  <!-- 翻譯結果顯示區 -->
+  <main class="w-full max-w-md flex-1 flex flex-col justify-center gap-4 my-3 overflow-y-auto px-1">
+    <!-- 辨識方向小切換（當對方說話時可手動輔助，預設自動判斷） -->
+    <div class="flex justify-center">
+      <div class="inline-flex bg-slate-200/70 p-1 rounded-full text-xs font-medium">
+        <button id="modeAuto" class="px-3 py-1 rounded-full bg-white text-indigo-600 shadow-sm transition">自動辨識</button>
+        <button id="modeYue" class="px-3 py-1 rounded-full text-slate-600 transition">我說粵語</button>
+        <button id="modeTl" class="px-3 py-1 rounded-full text-slate-600 transition">對方菲語</button>
+      </div>
+    </div>
+
+    <!-- 原文卡片 -->
+    <div id="sourceCard" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hidden transition-all">
+      <div class="flex justify-between items-center mb-1">
+        <span id="sourceLangBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600">偵測原文</span>
+      </div>
+      <p id="sourceText" class="text-base text-slate-700 leading-relaxed select-text"></p>
+    </div>
+
+    <!-- 譯文卡片 -->
+    <div id="targetCard" class="bg-white rounded-2xl p-5 shadow-md border border-teal-100 hidden transition-all">
+      <div class="flex justify-between items-center mb-2">
+        <span id="targetLangBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">翻譯結果</span>
+        <button id="replayBtn" class="flex items-center gap-1 text-xs font-medium text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full active:scale-95 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd" />
+          </svg>
+          重播
         </button>
-    </header>
+      </div>
+      <p id="targetText" class="text-xl font-medium text-slate-900 leading-relaxed select-text"></p>
+    </div>
 
-    <!-- 主要顯示區域：原文與譯文卡片 -->
-    <main class="flex-1 w-full max-w-md mx-auto px-5 py-6 flex flex-col justify-center gap-4 overflow-y-auto">
+    <!-- 初始提示 -->
+    <div id="placeholderHint" class="text-center text-slate-400 px-6">
+      <p class="text-sm">按住下方按鈕說話</p>
+      <p class="text-xs mt-1">放開即翻譯並自動朗讀<br/>（若辨識不準，可點上方切換語言）</p>
+    </div>
 
-        <!-- 錯誤訊息提示框（取代 alert） -->
-        <div id="errorBox" class="hidden w-full p-3.5 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-start gap-2.5 animate-card">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0 mt-0.5 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span id="errorText" class="leading-snug">發生錯誤，請重試。</span>
+    <!-- 狀態訊息 -->
+    <p id="statusMsg" class="text-center text-sm font-medium text-slate-500 min-h-[20px]"></p>
+  </main>
+
+  <!-- 中央單一「按住說話」按鈕 -->
+  <footer class="w-full max-w-md flex flex-col items-center pb-8">
+    <button
+      id="recordBtn"
+      class="w-32 h-32 rounded-full bg-indigo-600 text-white shadow-xl flex flex-col items-center justify-center gap-1.5 active:scale-95 transition-transform duration-150 focus:outline-none touch-none"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+      </svg>
+      <span id="recordBtnLabel" class="text-sm font-semibold tracking-wide">按住說話</span>
+    </button>
+  </footer>
+
+  <!-- 離線常用語庫彈窗 -->
+  <div id="phraseModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs hidden flex items-end sm:items-center justify-center z-50">
+    <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 max-h-[80vh] flex flex-col shadow-2xl">
+      <div class="flex justify-between items-center pb-3 border-b border-slate-100">
+        <div>
+          <h2 class="text-base font-bold text-slate-800">離線常用短語（粵 ↔ 菲）</h2>
+          <p class="text-xs text-slate-500">無網路時可直接點擊播放語音</p>
         </div>
+        <button id="closePhraseBtn" class="p-1.5 text-slate-400 hover:text-slate-600">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="phraseList" class="overflow-y-auto py-3 space-y-2.5 flex-1"></div>
+    </div>
+  </div>
 
-        <!-- 空白初始狀態提示 -->
-        <div id="emptyState" class="text-center py-8 px-4">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200 text-xs font-medium text-slate-600 shadow-sm mb-4">
-                <span class="w-2 h-2 rounded-full bg-indigo-500"></span> 粵語
-                <span class="text-slate-300">⇄</span>
-                <span class="w-2 h-2 rounded-full bg-teal-500"></span> 菲律賓語 (Tagalog)
-            </div>
-            <p class="text-slate-500 text-sm leading-relaxed">
-                按住下方按鈕直接說話<br>
-                系統會自動辨識語言並即時翻譯朗讀
-            </p>
-        </div>
+  <script>
+    // 內建離線常用語庫
+    const OFFLINE_PHRASES = [
+      { yue: "你好 / 早晨", tl: "Kamusta / Magandang umaga" },
+      { yue: "唔該 / 多謝", tl: "Salamat po" },
+      { yue: "今日煮咩飯？", tl: "Ano ang ulam natin ngayon?" },
+      { yue: "記得買餸", tl: "Huwag kalimutang mamalengke" },
+      { yue: "幫我洗衫", tl: "Pakilabhan ang mga damit" },
+      { yue: "幫我抹地", tl: "Pakilampaso ang sahig" },
+      { yue: "記得飲多啲水", tl: "Uminom ng maraming tubig" },
+      { yue: "食咗飯未？", tl: "Kumain ka na ba?" },
+      { yue: "好食", tl: "Masarap" },
+      { yue: "我而家出門", tl: "Aalis na ako ngayon" },
+      { yue: "幾點返嚟？", tl: "Anong oras ka babalik?" },
+      { yue: "冇問題", tl: "Walang problema" },
+      { yue: "等一陣", tl: "Sandali lang po" },
+      { yue: "聽唔明，請再講一次", tl: "Hindi ko maintindihan, pakiulit po" },
+      { yue: "好舒服 / 辛苦晒", tl: "Salamat sa pagod mo" }
+    ];
 
-        <!-- 翻譯結果容器 -->
-        <div id="resultContainer" class="hidden flex-col gap-3.5 w-full">
-            <!-- 原文卡片 -->
-            <div id="originalCard" class="w-full p-4 rounded-2xl bg-white border border-slate-200/80 shadow-sm animate-card">
-                <div class="flex items-center justify-between mb-1.5">
-                    <span id="originalLangBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700">
-                        <!-- 語言標籤由 JS 填入 -->
-                    </span>
-                    <span class="text-[11px] font-medium text-slate-400">原文</span>
-                </div>
-                <p id="originalText" class="text-slate-700 text-lg font-medium leading-relaxed break-words"></p>
-            </div>
+    // DOM 元素
+    const recordBtn = document.getElementById('recordBtn');
+    const recordBtnLabel = document.getElementById('recordBtnLabel');
+    const statusMsg = document.getElementById('statusMsg');
+    const placeholderHint = document.getElementById('placeholderHint');
+    const sourceCard = document.getElementById('sourceCard');
+    const targetCard = document.getElementById('targetCard');
+    const sourceLangBadge = document.getElementById('sourceLangBadge');
+    const targetLangBadge = document.getElementById('targetLangBadge');
+    const sourceTextEl = document.getElementById('sourceText');
+    const targetTextEl = document.getElementById('targetText');
+    const replayBtn = document.getElementById('replayBtn');
+    const phrasebookBtn = document.getElementById('phrasebookBtn');
+    const phraseModal = document.getElementById('phraseModal');
+    const closePhraseBtn = document.getElementById('closePhraseBtn');
+    const phraseList = document.getElementById('phraseList');
 
-            <!-- 譯文卡片 -->
-            <div id="translatedCard" class="w-full p-5 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-md shadow-teal-500/20 animate-card">
-                <div class="flex items-center justify-between mb-2">
-                    <span id="targetLangBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-white/20 text-white backdrop-blur-sm">
-                        <!-- 語言標籤由 JS 填入 -->
-                    </span>
-                    <button id="cardReplayBtn" class="p-1.5 rounded-full bg-white/20 hover:bg-white/30 active:scale-95 transition" title="朗讀譯文">
-                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
-                        </svg>
-                    </button>
-                </div>
-                <p id="translatedText" class="text-white text-2xl font-bold leading-snug break-words"></p>
-            </div>
-        </div>
-    </main>
+    const modeAuto = document.getElementById('modeAuto');
+    const modeYue = document.getElementById('modeYue');
+    const modeTl = document.getElementById('modeTl');
 
-    <!-- 底部控制區：狀態指示與單一圓形按住說話按鈕 -->
-    <footer class="w-full max-w-md mx-auto px-6 pb-10 pt-4 flex flex-col items-center justify-center shrink-0">
-        <!-- 狀態文字指示 -->
-        <div class="h-8 mb-5 flex items-center justify-center">
-            <div id="statusBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-sm text-sm font-medium text-slate-600 transition-all duration-200">
-                <span id="statusDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-                <span id="statusText">按住按鈕開始說話</span>
-                <!-- 翻譯中動畫點 -->
-                <span id="loadingDots" class="hidden items-center gap-1 ml-1">
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 dot-1"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 dot-2"></span>
-                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 dot-3"></span>
-                </span>
-            </div>
-        </div>
+    let currentMode = 'auto'; // 'auto', 'yue', 'tl'
+    let recognition = null;
+    let isRecording = false;
+    let lastTranscript = '';
+    let lastTranslation = '';
+    let lastTargetLang = 'tl';
 
-        <!-- 中央唯一的圓形按鈕 -->
-        <div class="relative flex items-center justify-center">
-            <!-- 錄音時的發光脈衝環 -->
-            <div id="pulseRing" class="hidden absolute w-28 h-28 rounded-full bg-indigo-500/40 recording-ring pointer-events-none"></div>
+    // 初始化語音切換按鈕
+    function setMode(mode) {
+      currentMode = mode;
+      [modeAuto, modeYue, modeTl].forEach(btn => {
+        btn.className = "px-3 py-1 rounded-full text-slate-600 transition";
+      });
+      if (mode === 'auto') modeAuto.className = "px-3 py-1 rounded-full bg-white text-indigo-600 shadow-sm transition";
+      if (mode === 'yue') modeYue.className = "px-3 py-1 rounded-full bg-white text-indigo-600 shadow-sm transition";
+      if (mode === 'tl') modeTl.className = "px-3 py-1 rounded-full bg-white text-teal-600 shadow-sm transition";
+    }
+    modeAuto.addEventListener('click', () => setMode('auto'));
+    modeYue.addEventListener('click', () => setMode('yue'));
+    modeTl.addEventListener('click', () => setMode('tl'));
 
-            <button id="talkBtn" type="button" aria-label="按住說話"
-                class="relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 text-white shadow-xl shadow-indigo-500/30 flex flex-col items-center justify-center gap-1 transition-all duration-200 active:scale-95 hover:brightness-105 focus:outline-none touch-none">
-                <!-- 麥克風圖示 -->
-                <svg id="micIcon" xmlns="http://www.w3.org/2000/svg" class="w-9 h-9" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
-                </svg>
-                <!-- 處理中旋轉圖示 -->
-                <svg id="spinnerIcon" class="hidden w-9 h-9 animate-spin" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
-                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                </svg>
-            </button>
-        </div>
+    // 渲染離線常用短語
+    OFFLINE_PHRASES.forEach(item => {
+      const div = document.createElement('div');
+      div.className = "bg-slate-50 hover:bg-indigo-50/60 border border-slate-100 rounded-2xl p-3.5 cursor-pointer active:scale-[0.98] transition";
+      div.innerHTML = `
+        <div class="text-sm font-semibold text-slate-800">${item.yue}</div>
+        <div class="text-sm text-teal-700 mt-0.5">${item.tl}</div>
+      `;
+      div.addEventListener('click', () => {
+        showResult('粵語', item.yue, '菲律賓語', item.tl, 'tl-PH');
+        phraseModal.classList.add('hidden');
+        speakText(item.tl, 'tl-PH');
+      });
+      phraseList.appendChild(div);
+    });
 
-        <p class="mt-5 text-[11px] text-slate-400 tracking-wide">Hold to Speak · Pindutin at Magsalita</p>
-    </footer>
+    phrasebookBtn.addEventListener('click', () => phraseModal.classList.remove('hidden'));
+    closePhraseBtn.addEventListener('click', () => phraseModal.classList.add('hidden'));
+    phraseModal.addEventListener('click', (e) => {
+      if (e.target === phraseModal) phraseModal.classList.add('hidden');
+    });
 
-    <script>
-        // API 金鑰由執行環境自動注入，請勿修改為驗證邏輯
-        const apiKey = "";
-        const GEMINI_MODEL = "gemini-3-flash-preview";
+    // 顯示結果
+    function showResult(srcLabel, srcTxt, tgtLabel, tgtTxt, ttsLang) {
+      placeholderHint.classList.add('hidden');
+      sourceCard.classList.remove('hidden');
+      targetCard.classList.remove('hidden');
+      sourceLangBadge.textContent = srcLabel;
+      sourceTextEl.textContent = srcTxt;
+      targetLangBadge.textContent = tgtLabel;
+      targetTextEl.textContent = tgtTxt;
+      lastTranslation = tgtTxt;
+      lastTargetLang = ttsLang;
+    }
 
-        // DOM 元素參照
-        const talkBtn = document.getElementById('talkBtn');
-        const pulseRing = document.getElementById('pulseRing');
-        const micIcon = document.getElementById('micIcon');
-        const spinnerIcon = document.getElementById('spinnerIcon');
+    // 語音朗讀 (TTS)
+    function speakText(text, langCode) {
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = langCode;
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
 
-        const statusBadge = document.getElementById('statusBadge');
-        const statusDot = document.getElementById('statusDot');
-        const statusText = document.getElementById('statusText');
-        const loadingDots = document.getElementById('loadingDots');
+    replayBtn.addEventListener('click', () => {
+      if (lastTranslation) speakText(lastTranslation, lastTargetLang);
+    });
 
-        const emptyState = document.getElementById('emptyState');
-        const resultContainer = document.getElementById('resultContainer');
-        const originalCard = document.getElementById('originalCard');
-        const translatedCard = document.getElementById('translatedCard');
-        const originalLangBadge = document.getElementById('originalLangBadge');
-        const targetLangBadge = document.getElementById('targetLangBadge');
-        const originalTextEl = document.getElementById('originalText');
-        const translatedTextEl = document.getElementById('translatedText');
+    // 查詢離線字典（完全匹配或包含關鍵字）
+    function findOfflineMatch(text, isChinese) {
+      const clean = text.replace(/[？?！!。.,，\s]/g, '').toLowerCase();
+      for (const p of OFFLINE_PHRASES) {
+        const yueClean = p.yue.replace(/[？?！!。.,，\s\/]/g, '').toLowerCase();
+        const tlClean = p.tl.replace(/[？?！!。.,，\s\/]/g, '').toLowerCase();
+        if (isChinese && (yueClean.includes(clean) || clean.includes(yueClean))) return p.tl;
+        if (!isChinese && (tlClean.includes(clean) || clean.includes(tlClean))) return p.yue;
+      }
+      return null;
+    }
 
-        const errorBox = document.getElementById('errorBox');
-        const errorText = document.getElementById('errorText');
-        const headerReplayBtn = document.getElementById('headerReplayBtn');
-        const cardReplayBtn = document.getElementById('cardReplayBtn');
+    // 免費翻譯（優先查離線庫，再呼叫 MyMemory 免費介面）
+    async function translateText(text) {
+      const hasChinese = /[\u4e00-\u9fa5]/.test(text);
+      const isSourceYue = currentMode === 'yue' ? true : (currentMode === 'tl' ? false : hasChinese);
 
-        // 狀態變數
-        let mediaRecorder = null;
-        let audioChunks = [];
-        let mediaStream = null;
-        let isRecording = false;
-        let isProcessing = false;
-        let recordingStartTime = 0;
+      const srcLabel = isSourceYue ? '粵語' : '菲律賓語';
+      const tgtLabel = isSourceYue ? '菲律賓語' : '粵語 / 中文';
+      const langpair = isSourceYue ? 'zh-HK|tl' : 'tl|zh-HK';
+      const ttsLang = isSourceYue ? 'tl-PH' : 'zh-HK';
 
-        // 儲存最後一次翻譯結果供重播
-        let lastTranslation = null;
+      statusMsg.textContent = '正在翻譯...';
 
-        /**
-         * 更新介面狀態提示
-         * @param {'idle' | 'listening' | 'translating' | 'speaking'} state
-         * @param {string} [customMessage]
-         */
-        function setUIState(state, customMessage = '') {
-            loadingDots.classList.add('hidden');
-            loadingDots.classList.remove('inline-flex');
-            pulseRing.classList.add('hidden');
-            micIcon.classList.remove('hidden');
-            spinnerIcon.classList.add('hidden');
-            talkBtn.disabled = false;
+      // 1. 先檢查是否命中離線常用語庫
+      const offlineHit = findOfflineMatch(text, isSourceYue);
+      if (offlineHit && !navigator.onLine) {
+        showResult(srcLabel, text, tgtLabel + '（離線庫）', offlineHit, ttsLang);
+        statusMsg.textContent = '';
+        speakText(offlineHit, ttsLang);
+        return;
+      }
 
-            if (state === 'idle') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-slate-300';
-                statusText.textContent = customMessage || '按住按鈕開始說話';
-                talkBtn.className = 'relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-indigo-600 to-blue-500 text-white shadow-xl shadow-indigo-500/30 flex flex-col items-center justify-center gap-1 transition-all duration-200 active:scale-95 hover:brightness-105 focus:outline-none touch-none';
-            } else if (state === 'listening') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-pulse';
-                statusText.textContent = '正在聆聽... 放開即可翻譯';
-                pulseRing.classList.remove('hidden');
-                talkBtn.className = 'relative z-10 w-24 h-24 rounded-full bg-gradient-to-tr from-rose-500 to-pink-500 text-white shadow-xl shadow-rose-500/40 scale-105 flex flex-col items-center justify-center gap-1 transition-all duration-200 focus:outline-none touch-none';
-            } else if (state === 'translating') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-indigo-500';
-                statusText.textContent = '辨識與翻譯中';
-                loadingDots.classList.remove('hidden');
-                loadingDots.classList.add('inline-flex');
-                micIcon.classList.add('hidden');
-                spinnerIcon.classList.remove('hidden');
-                talkBtn.disabled = true;
-                talkBtn.className = 'relative z-10 w-24 h-24 rounded-full bg-slate-300 text-white shadow-md flex flex-col items-center justify-center gap-1 transition-all duration-200 focus:outline-none touch-none cursor-not-allowed';
-            } else if (state === 'speaking') {
-                statusDot.className = 'w-2 h-2 rounded-full bg-teal-500 animate-pulse';
-                statusText.textContent = '正在播放語音...';
-            }
+      // 2. 連線呼叫免 Key 的 MyMemory API
+      try {
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langpair)}`;
+        const res = await fetch(url);
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText || offlineHit || '未能翻譯，請再試一次';
+        showResult(srcLabel, text, tgtLabel, translated, ttsLang);
+        statusMsg.textContent = '';
+        speakText(translated, ttsLang);
+      } catch (err) {
+        if (offlineHit) {
+          showResult(srcLabel, text, tgtLabel + '（離線庫）', offlineHit, ttsLang);
+          statusMsg.textContent = '目前離線，已從常用語庫匹配';
+          speakText(offlineHit, ttsLang);
+        } else {
+          statusMsg.textContent = '目前無網路連線，請點右上角「常用短語」使用離線語庫。';
         }
+      }
+    }
 
-        function showError(msg) {
-            errorText.textContent = msg;
-            errorBox.classList.remove('hidden');
-            setTimeout(() => {
-                errorBox.classList.add('hidden');
-            }, 5000);
+    // 初始化 Web Speech API
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    function startRecording(e) {
+      if (e) e.preventDefault();
+      if (isRecording) return;
+
+      if (!SpeechRecognition) {
+        statusMsg.textContent = '此瀏覽器不支援語音辨識，請使用 iPhone Safari 或 Chrome。';
+        return;
+      }
+
+      // 解鎖 iOS 語音播放權限
+      if ('speechSynthesis' in window) {
+        const silent = new SpeechSynthesisUtterance('');
+        window.speechSynthesis.speak(silent);
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.continuous = true;
+      recognition.interimResults = true;
+      // 依據模式設定辨識語言
+      recognition.lang = currentMode === 'tl' ? 'tl-PH' : 'yue-Hant-HK';
+
+      lastTranscript = '';
+      isRecording = true;
+
+      recordBtn.classList.remove('bg-indigo-600');
+      recordBtn.classList.add('bg-red-500', 'recording-pulse');
+      recordBtnLabel.textContent = '正在聆聽...';
+      statusMsg.textContent = '請說話，說完放開按鈕';
+
+      recognition.onresult = (event) => {
+        let finalStr = '';
+        let interimStr = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          if (event.results[i].isFinal) {
+            finalStr += event.results[i][0].transcript;
+          } else {
+            interimStr += event.results[i][0].transcript;
+          }
         }
-
-        function hideError() {
-            errorBox.classList.add('hidden');
+        lastTranscript = (finalStr || interimStr).trim();
+        if (lastTranscript) {
+          statusMsg.textContent = `辨識中：${lastTranscript}`;
         }
+      };
 
-        /**
-         * 取得最適合的錄音 MIME 類型
-         */
-        function getSupportedMimeType() {
-            const types = [
-                'audio/webm;codecs=opus',
-                'audio/webm',
-                'audio/mp4',
-                'audio/ogg;codecs=opus',
-                'audio/wav'
-            ];
-            for (const type of types) {
-                if (typeof MediaRecorder !== 'undefined' && MediaRecorder.isTypeSupported(type)) {
-                    return type;
-                }
-            }
-            return '';
+      recognition.onerror = (event) => {
+        if (event.error === 'not-allowed') {
+          statusMsg.textContent = '請允許瀏覽器使用麥克風權限。';
+        } else if (event.error === 'no-speech') {
+          statusMsg.textContent = '沒有聽到聲音，請按住再說一次。';
+        } else {
+          statusMsg.textContent = '語音辨識發生狀況：' + event.error;
         }
+      };
 
-        /**
-         * 開始錄音（按下按鈕）
-         */
-        async function startRecording(e) {
-            if (e) e.preventDefault();
-            if (isRecording || isProcessing) return;
+      try {
+        recognition.start();
+      } catch (err) {
+        statusMsg.textContent = '無法啟動麥克風，請重新點擊。';
+      }
+    }
 
-            hideError();
+    function stopRecording(e) {
+      if (e) e.preventDefault();
+      if (!isRecording) return;
+      isRecording = false;
 
-            // 停止目前正在播放的語音，避免錄進麥克風
-            if (window.speechSynthesis) {
-                window.speechSynthesis.cancel();
-            }
+      recordBtn.classList.remove('bg-red-500', 'recording-pulse');
+      recordBtn.classList.add('bg-indigo-600');
+      recordBtnLabel.textContent = '按住說話';
 
-            try {
-                // 取得麥克風權限
-                mediaStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-                const mimeType = getSupportedMimeType();
-                const options = mimeType ? { mimeType } : {};
+      if (recognition) {
+        try {
+          recognition.stop();
+        } catch (err) {}
+      }
 
-                mediaRecorder = new MediaRecorder(mediaStream, options);
-                audioChunks = [];
-
-                mediaRecorder.ondataavailable = (event) => {
-                    if (event.data && event.data.size > 0) {
-                        audioChunks.push(event.data);
-                    }
-                };
-
-                mediaRecorder.onstop = async () => {
-                    // 釋放麥克風資源
-                    if (mediaStream) {
-                        mediaStream.getTracks().forEach(track => track.stop());
-                        mediaStream = null;
-                    }
-
-                    const duration = Date.now() - recordingStartTime;
-                    if (duration < 400 || audioChunks.length === 0) {
-                        setUIState('idle', '說話時間太短，請按住再說');
-                        setTimeout(() => {
-                            if (!isRecording && !isProcessing) setUIState('idle');
-                        }, 2000);
-                        return;
-                    }
-
-                    const finalMimeType = mediaRecorder.mimeType || mimeType || 'audio/webm';
-                    const audioBlob = new Blob(audioChunks, { type: finalMimeType });
-                    await processAudioWithGemini(audioBlob, finalMimeType);
-                };
-
-                mediaRecorder.start();
-                isRecording = true;
-                recordingStartTime = Date.now();
-                setUIState('listening');
-
-            } catch (err) {
-                isRecording = false;
-                setUIState('idle');
-                if (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError') {
-                    showError('請允許瀏覽器使用麥克風權限，才能進行語音翻譯。');
-                } else {
-                    showError('無法啟動麥克風，請確認裝置是否有可用的麥克風。');
-                }
-            }
+      setTimeout(() => {
+        if (lastTranscript) {
+          translateText(lastTranscript);
+        } else {
+          statusMsg.textContent = '未辨識到內容，請按住按鈕說大聲一點。';
         }
+      }, 300);
+    }
 
-        /**
-         * 停止錄音（放開按鈕）
-         */
-        function stopRecording(e) {
-            if (e) e.preventDefault();
-            if (!isRecording || !mediaRecorder) return;
-
-            isRecording = false;
-            try {
-                if (mediaRecorder.state !== 'inactive') {
-                    mediaRecorder.stop();
-                }
-            } catch (err) {
-                setUIState('idle');
-            }
-        }
-
-        /**
-         * 將 Blob 轉為純 Base64 字串
-         */
-        function blobToBase64(blob) {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.onloadend = () => {
-                    const dataUrl = reader.result;
-                    const base64 = dataUrl.split(',')[1];
-                    resolve(base64);
-                };
-                reader.onerror = reject;
-                reader.readAsDataURL(blob);
-            });
-        }
-
-        /**
-         * 使用指數退避機制呼叫 Fetch API
-         */
-        async function fetchWithRetry(url, options, maxRetries = 3) {
-            let delay = 1000;
-            for (let i = 0; i < maxRetries; i++) {
-                try {
-                    const response = await fetch(url, options);
-                    if (response.ok) return response;
-                    if (response.status === 429 || response.status >= 500) {
-                        if (i === maxRetries - 1) throw new Error(`HTTP ${response.status}`);
-                    } else {
-                        const errData = await response.text();
-                        throw new Error(`API Error ${response.status}: ${errData}`);
-                    }
-                } catch (err) {
-                    if (i === maxRetries - 1) throw err;
-                }
-                await new Promise(r => setTimeout(r, delay));
-                delay *= 2;
-            }
-        }
-
-        /**
-         * 將錄音交給 Gemini API 進行語言偵測、轉寫與雙向翻譯
-         */
-        async function processAudioWithGemini(audioBlob, mimeType) {
-            isProcessing = true;
-            setUIState('translating');
-
-            try {
-                const base64Audio = await blobToBase64(audioBlob);
-                // 簡化 mimeType（移除 codecs 參數以提高相容性）
-                const cleanMimeType = mimeType.split(';')[0] || 'audio/webm';
-
-                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${apiKey}`;
-
-                const prompt = `
-You are an expert bilingual interpreter fluent in Hong Kong Cantonese (粵語) and Filipino/Tagalog (菲律賓語).
-Listen carefully to the provided audio:
-1. Automatically detect whether the speaker is speaking Cantonese or Filipino/Tagalog.
-2. Transcribe the exact spoken words accurately in originalText:
-   - If Cantonese: use Traditional Chinese characters with natural Cantonese wording (e.g., 唔該、食飯、邊度、冇問題).
-   - If Filipino/Tagalog: use standard Filipino spelling.
-3. Translate into the other language naturally as spoken in daily life:
-   - If detectedLanguage is "Cantonese", set targetLanguage to "Filipino" and provide a natural, conversational Filipino/Tagalog translation in translatedText.
-   - If detectedLanguage is "Filipino", set targetLanguage to "Cantonese" and provide a natural, spoken Hong Kong Cantonese translation in Traditional Chinese characters in translatedText.
-4. If the audio is silent or unintelligible, return empty strings for originalText and translatedText.
-`;
-
-                const payload = {
-                    contents: [
-                        {
-                            role: "user",
-                            parts: [
-                                { text: prompt },
-                                {
-                                    inlineData: {
-                                        mimeType: cleanMimeType,
-                                        data: base64Audio
-                                    }
-                                }
-                            ]
-                        }
-                    ],
-                    generationConfig: {
-                        responseMimeType: "application/json",
-                        responseSchema: {
-                            type: "OBJECT",
-                            properties: {
-                                detectedLanguage: {
-                                    type: "STRING",
-                                    enum: ["Cantonese", "Filipino"]
-                                },
-                                originalText: { type: "STRING" },
-                                targetLanguage: {
-                                    type: "STRING",
-                                    enum: ["Filipino", "Cantonese"]
-                                },
-                                translatedText: { type: "STRING" }
-                            },
-                            required: ["detectedLanguage", "originalText", "targetLanguage", "translatedText"]
-                        }
-                    }
-                };
-
-                const response = await fetchWithRetry(apiUrl, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                const result = await response.json();
-                const textResponse = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-                if (!textResponse) {
-                    throw new Error("未收到有效的翻譯結果");
-                }
-
-                const parsed = JSON.parse(textResponse);
-
-                if (!parsed.originalText || !parsed.translatedText) {
-                    showError("聽不清楚剛才的語音，請再試一次。");
-                    setUIState('idle');
-                    return;
-                }
-
-                // 儲存並顯示結果
-                lastTranslation = parsed;
-                displayTranslation(parsed);
-
-                // 自動朗讀翻譯結果
-                speakText(parsed.translatedText, parsed.targetLanguage);
-
-            } catch (err) {
-                console.error(err);
-                showError("翻譯失敗，請檢查網路連線並再試一次。");
-                setUIState('idle');
-            } finally {
-                isProcessing = false;
-            }
-        }
-
-        /**
-         * 更新畫面上的原文與譯文卡片，並以顏色區分粵語與菲律賓語
-         */
-        function displayTranslation(data) {
-            emptyState.classList.add('hidden');
-            resultContainer.classList.remove('hidden');
-            resultContainer.classList.add('flex');
-            headerReplayBtn.disabled = false;
-
-            // 重新觸發卡片動畫
-            originalCard.classList.remove('animate-card');
-            translatedCard.classList.remove('animate-card');
-            void originalCard.offsetWidth; // 強制 reflow
-            originalCard.classList.add('animate-card');
-            translatedCard.classList.add('animate-card');
-
-            originalTextEl.textContent = data.originalText;
-            translatedTextEl.textContent = data.translatedText;
-
-            const isOrigCantonese = data.detectedLanguage === 'Cantonese';
-
-            if (isOrigCantonese) {
-                // 原文：粵語（靛藍） | 譯文：菲律賓語（青綠）
-                originalLangBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700';
-                originalLangBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>粵語 (Cantonese)';
-
-                translatedCard.className = 'w-full p-5 rounded-2xl bg-gradient-to-br from-teal-500 to-emerald-600 text-white shadow-md shadow-teal-500/20 animate-card';
-                targetLangBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>菲律賓語 (Filipino)';
-            } else {
-                // 原文：菲律賓語（青綠） | 譯文：粵語（靛藍）
-                originalLangBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-50 text-teal-700';
-                originalLangBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>菲律賓語 (Filipino)';
-
-                translatedCard.className = 'w-full p-5 rounded-2xl bg-gradient-to-br from-indigo-600 to-blue-600 text-white shadow-md shadow-indigo-500/20 animate-card';
-                targetLangBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-white"></span>粵語 (Cantonese)';
-            }
-        }
-
-        /**
-         * 使用瀏覽器內建 Web Speech API 朗讀譯文
-         */
-        function speakText(text, targetLanguage) {
-            if (!('speechSynthesis' in window)) {
-                setUIState('idle');
-                return;
-            }
-
-            window.speechSynthesis.cancel();
-
-            const utterance = new SpeechSynthesisUtterance(text);
-            const voices = window.speechSynthesis.getVoices();
-
-            if (targetLanguage === 'Cantonese') {
-                utterance.lang = 'zh-HK';
-                // 優先尋找粵語語音包
-                const cantoneseVoice = voices.find(v =>
-                    v.lang.toLowerCase().includes('zh-hk') ||
-                    v.lang.toLowerCase().includes('yue') ||
-                    v.name.toLowerCase().includes('cantonese') ||
-                    v.name.toLowerCase().includes('sinji') ||
-                    v.name.toLowerCase().includes('tracy')
-                );
-                if (cantoneseVoice) utterance.voice = cantoneseVoice;
-                utterance.rate = 0.95;
-            } else {
-                utterance.lang = 'fil-PH';
-                // 優先尋找菲律賓語 / Tagalog 語音包
-                const filipinoVoice = voices.find(v =>
-                    v.lang.toLowerCase().includes('fil') ||
-                    v.lang.toLowerCase().includes('tl-ph') ||
-                    v.lang.toLowerCase().includes('tl') ||
-                    v.name.toLowerCase().includes('filipino') ||
-                    v.name.toLowerCase().includes('tagalog')
-                );
-                if (filipinoVoice) {
-                    utterance.voice = filipinoVoice;
-                    utterance.lang = filipinoVoice.lang;
-                }
-                utterance.rate = 0.92;
-            }
-
-            utterance.onstart = () => {
-                if (!isRecording && !isProcessing) {
-                    setUIState('speaking');
-                }
-            };
-
-            utterance.onend = () => {
-                if (!isRecording && !isProcessing) {
-                    setUIState('idle');
-                }
-            };
-
-            utterance.onerror = () => {
-                if (!isRecording && !isProcessing) {
-                    setUIState('idle');
-                }
-            };
-
-            window.speechSynthesis.speak(utterance);
-        }
-
-        // 預先載入語音清單（部分瀏覽器如 Chrome 需要）
-        if ('speechSynthesis' in window) {
-            window.speechSynthesis.onvoiceschanged = () => {
-                window.speechSynthesis.getVoices();
-            };
-        }
-
-        // 綁定重播按鈕事件
-        function handleReplay() {
-            if (lastTranslation && !isRecording && !isProcessing) {
-                speakText(lastTranslation.translatedText, lastTranslation.targetLanguage);
-            }
-        }
-        headerReplayBtn.addEventListener('click', handleReplay);
-        cardReplayBtn.addEventListener('click', handleReplay);
-
-        // 綁定按住說話事件（同時支援滑鼠與觸控）
-        talkBtn.addEventListener('mousedown', startRecording);
-        talkBtn.addEventListener('mouseup', stopRecording);
-        talkBtn.addEventListener('mouseleave', stopRecording);
-
-        talkBtn.addEventListener('touchstart', startRecording, { passive: false });
-        talkBtn.addEventListener('touchend', stopRecording, { passive: false });
-        talkBtn.addEventListener('touchcancel', stopRecording, { passive: false });
-
-        // 避免長按觸發右鍵選單
-        talkBtn.addEventListener('contextmenu', (e) => e.preventDefault());
-    </script>
+    // 綁定手機觸控與電腦滑鼠事件
+    recordBtn.addEventListener('mousedown', startRecording);
+    recordBtn.addEventListener('mouseup', stopRecording);
+    recordBtn.addEventListener('mouseleave', stopRecording);
+    recordBtn.addEventListener('touchstart', startRecording, { passive: false });
+    recordBtn.addEventListener('touchend', stopRecording, { passive: false });
+    recordBtn.addEventListener('touchcancel', stopRecording, { passive: false });
+  </script>
 </body>
 </html>
