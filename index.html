@@ -40,7 +40,7 @@
 
   <!-- 翻譯結果顯示區 -->
   <main class="w-full max-w-md flex-1 flex flex-col justify-center gap-4 my-3 overflow-y-auto px-1">
-    <!-- 辨識方向小切換（當對方說話時可手動輔助，預設自動判斷） -->
+    <!-- 辨識方向小切換 -->
     <div class="flex justify-center">
       <div class="inline-flex bg-slate-200/70 p-1 rounded-full text-xs font-medium">
         <button id="modeAuto" class="px-3 py-1 rounded-full bg-white text-indigo-600 shadow-sm transition">自動辨識</button>
@@ -223,7 +223,7 @@
       if (lastTranslation) speakText(lastTranslation, lastTargetLang);
     });
 
-    // 查詢離線字典（完全匹配或包含關鍵字）
+    // 查詢離線字典
     function findOfflineMatch(text, isChinese) {
       const clean = text.replace(/[？?！!。.,，\s]/g, '').toLowerCase();
       for (const p of OFFLINE_PHRASES) {
@@ -247,7 +247,6 @@
 
       statusMsg.textContent = '正在翻譯...';
 
-      // 1. 先檢查是否命中離線常用語庫
       const offlineHit = findOfflineMatch(text, isSourceYue);
       if (offlineHit && !navigator.onLine) {
         showResult(srcLabel, text, tgtLabel + '（離線庫）', offlineHit, ttsLang);
@@ -256,7 +255,6 @@
         return;
       }
 
-      // 2. 連線呼叫免 Key 的 MyMemory API
       try {
         const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${encodeURIComponent(langpair)}`;
         const res = await fetch(url);
@@ -295,10 +293,10 @@
       }
 
       recognition = new SpeechRecognition();
-      recognition.continuous = true;
+      // iOS Safari 相容設定：關閉連續辨識並改用標準 zh-HK 代碼
+      recognition.continuous = false;
       recognition.interimResults = true;
-      // 依據模式設定辨識語言
-      recognition.lang = currentMode === 'tl' ? 'tl-PH' : 'yue-Hant-HK';
+      recognition.lang = currentMode === 'tl' ? 'tl-PH' : 'zh-HK';
 
       lastTranscript = '';
       isRecording = true;
