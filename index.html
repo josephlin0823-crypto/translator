@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>粵菲語音翻譯（穩定點擊版）</title>
+  <title>粵菲語音翻譯（穩定修復版）</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
@@ -27,6 +27,7 @@
 </head>
 <body class="bg-slate-50 text-slate-800 h-screen flex flex-col justify-between items-center p-4 overflow-hidden">
 
+  <!-- 頂部標題與離線常用語按鈕 -->
   <header class="w-full max-w-md flex justify-between items-center pt-2 px-1">
     <div>
       <h1 class="text-xl font-bold text-slate-800 tracking-tight">粵菲語音翻譯</h1>
@@ -37,6 +38,7 @@
     </button>
   </header>
 
+  <!-- 翻譯結果顯示區 -->
   <main class="w-full max-w-md flex-1 flex flex-col justify-center gap-4 my-3 overflow-y-auto px-1">
     <div class="flex justify-center">
       <div class="inline-flex bg-slate-200/70 p-1 rounded-full text-xs font-medium">
@@ -46,6 +48,7 @@
       </div>
     </div>
 
+    <!-- 原文卡片 -->
     <div id="sourceCard" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 hidden">
       <div class="flex justify-between items-center mb-1">
         <span id="sourceLangBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-600">偵測原文</span>
@@ -53,24 +56,31 @@
       <p id="sourceText" class="text-base text-slate-700 leading-relaxed select-text"></p>
     </div>
 
+    <!-- 譯文卡片 -->
     <div id="targetCard" class="bg-white rounded-2xl p-5 shadow-md border border-teal-100 hidden">
       <div class="flex justify-between items-center mb-2">
         <span id="targetLangBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">翻譯結果</span>
         <button id="replayBtn" class="flex items-center gap-1 text-xs font-medium text-teal-600 bg-teal-50 px-2.5 py-1 rounded-full active:scale-95 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor">
+            <path fill-rule="evenodd" d="M9.383 3.076A1 1 0 0110 4v12a1 1 0 01-1.707.707L4.586 13H2a1 1 0 01-1-1V8a1 1 0 011-1h2.586l3.707-3.707a1 1 0 011.09-.217zM14.657 2.929a1 1 0 011.414 0A9.972 9.972 0 0119 10a9.972 9.972 0 01-2.929 7.071 1 1 0 01-1.414-1.414A7.971 7.971 0 0017 10c0-2.21-.894-4.208-2.343-5.657a1 1 0 010-1.414zm-2.829 2.828a1 1 0 011.415 0A5.983 5.983 0 0115 10a5.984 5.984 0 01-1.757 4.243 1 1 0 01-1.415-1.415A3.984 3.984 0 0013 10a3.983 3.983 0 00-1.172-2.828 1 1 0 010-1.415z" clip-rule="evenodd" />
+          </svg>
           重播
         </button>
       </div>
       <p id="targetText" class="text-xl font-medium text-slate-900 leading-relaxed select-text"></p>
     </div>
 
+    <!-- 初始提示 -->
     <div id="placeholderHint" class="text-center text-slate-400 px-6">
       <p class="text-sm">點一下下方按鈕開始說話</p>
       <p class="text-xs mt-1">說完再點一次停止並自動翻譯朗讀</p>
     </div>
 
+    <!-- 狀態訊息 -->
     <p id="statusMsg" class="text-center text-sm font-medium text-slate-500 min-h-[20px]"></p>
   </main>
 
+  <!-- 中央單一按鈕 -->
   <footer class="w-full max-w-md flex flex-col items-center pb-8">
     <button
       id="recordBtn"
@@ -91,7 +101,7 @@
           <h2 class="text-base font-bold text-slate-800">離線常用短語（粵 ↔ 菲）</h2>
           <p class="text-xs text-slate-500">無網路時可直接點擊播放語音</p>
         </div>
-        <button id="closePhraseBtn" class="p-1.5 text-slate-400 hover:text-slate-600">✕</button>
+        <button id="closePhraseBtn" class="p-1.5 text-slate-400 hover:text-slate-600 text-lg">✕</button>
       </div>
       <div id="phraseList" class="overflow-y-auto py-3 space-y-2.5 flex-1"></div>
     </div>
@@ -263,20 +273,29 @@
       }
     }
 
-    // 建立單一可重複使用的語音辨識實例
+    // 修復重點：每次點擊說話都建立全新實例，並留 300ms 讓 iOS 切換音訊通道
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+    let activeRecognition = null;
 
-    if (recognition) {
-      recognition.continuous = false;
-      recognition.interimResults = true;
+    function createAndStartRecognition() {
+      if (!SpeechRecognition) {
+        statusMsg.textContent = '此瀏覽器不支援語音辨識，請使用 Safari。';
+        isBusy = false;
+        return;
+      }
 
-      recognition.onstart = () => {
+      const rec = new SpeechRecognition();
+      rec.continuous = false;
+      rec.interimResults = true;
+      rec.lang = currentMode === 'tl' ? 'tl-PH' : 'zh-HK';
+      activeRecognition = rec;
+
+      rec.onstart = () => {
         setUIListening(true);
         statusMsg.textContent = '正在聆聽，說完再點一次按鈕';
       };
 
-      recognition.onresult = (event) => {
+      rec.onresult = (event) => {
         let finalStr = '';
         let interimStr = '';
         for (let i = 0; i < event.results.length; i++) {
@@ -292,7 +311,7 @@
         }
       };
 
-      recognition.onerror = (event) => {
+      rec.onerror = (event) => {
         if (event.error === 'aborted') return;
         if (event.error === 'not-allowed') {
           statusMsg.textContent = '請允許 Safari 使用麥克風權限。';
@@ -303,9 +322,10 @@
         }
       };
 
-      recognition.onend = () => {
+      rec.onend = () => {
         const text = transcriptBuffer;
         transcriptBuffer = '';
+        activeRecognition = null;
         setUIListening(false);
         isBusy = false;
 
@@ -315,18 +335,21 @@
           statusMsg.textContent = '未聽到內容，請點擊按鈕再試一次。';
         }
       };
+
+      try {
+        rec.start();
+      } catch (e) {
+        activeRecognition = null;
+        isBusy = false;
+        setUIListening(false);
+        statusMsg.textContent = '麥克風忙碌中，請稍等 1 秒再點一次。';
+      }
     }
 
-    // 改用單純的 click 事件（點擊切換：開始 ↔ 停止）
     recordBtn.addEventListener('click', () => {
-      if (!recognition) {
-        statusMsg.textContent = '此瀏覽器不支援語音辨識，請使用 Safari。';
-        return;
-      }
-
-      if (isListening) {
+      if (isListening && activeRecognition) {
         try {
-          recognition.stop();
+          activeRecognition.stop();
         } catch (e) {}
         return;
       }
@@ -339,15 +362,10 @@
         try { window.speechSynthesis.cancel(); } catch (e) {}
       }
 
-      recognition.lang = currentMode === 'tl' ? 'tl-PH' : 'zh-HK';
-
-      try {
-        recognition.start();
-      } catch (e) {
-        isBusy = false;
-        setUIListening(false);
-        statusMsg.textContent = '麥克風忙碌中，請稍等 1 秒再點一次。';
-      }
+      statusMsg.textContent = '正在開啟麥克風...';
+      setTimeout(() => {
+        createAndStartRecognition();
+      }, 300);
     });
   </script>
 </body>
