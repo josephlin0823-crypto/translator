@@ -113,7 +113,6 @@
   </div>
 
   <script>
-    // 內建離線常用語庫
     const OFFLINE_PHRASES = [
       { yue: "你好 / 早晨", tl: "Kamusta / Magandang umaga" },
       { yue: "唔該 / 多謝", tl: "Salamat po" },
@@ -132,7 +131,6 @@
       { yue: "好舒服 / 辛苦晒", tl: "Salamat sa pagod mo" }
     ];
 
-    // DOM 元素
     const recordBtn = document.getElementById('recordBtn');
     const recordBtnLabel = document.getElementById('recordBtnLabel');
     const statusMsg = document.getElementById('statusMsg');
@@ -153,14 +151,14 @@
     const modeYue = document.getElementById('modeYue');
     const modeTl = document.getElementById('modeTl');
 
-    let currentMode = 'auto'; // 'auto', 'yue', 'tl'
+    let currentMode = 'auto';
     let recognition = null;
     let isRecording = false;
     let lastTranscript = '';
     let lastTranslation = '';
     let lastTargetLang = 'tl';
+    let activePointerId = null;
 
-    // 初始化語音切換按鈕
     function setMode(mode) {
       currentMode = mode;
       [modeAuto, modeYue, modeTl].forEach(btn => {
@@ -174,7 +172,6 @@
     modeYue.addEventListener('click', () => setMode('yue'));
     modeTl.addEventListener('click', () => setMode('tl'));
 
-    // 渲染離線常用短語
     OFFLINE_PHRASES.forEach(item => {
       const div = document.createElement('div');
       div.className = "bg-slate-50 hover:bg-indigo-50/60 border border-slate-100 rounded-2xl p-3.5 cursor-pointer active:scale-[0.98] transition";
@@ -196,7 +193,6 @@
       if (e.target === phraseModal) phraseModal.classList.add('hidden');
     });
 
-    // 顯示結果
     function showResult(srcLabel, srcTxt, tgtLabel, tgtTxt, ttsLang) {
       placeholderHint.classList.add('hidden');
       sourceCard.classList.remove('hidden');
@@ -209,7 +205,6 @@
       lastTargetLang = ttsLang;
     }
 
-    // 語音朗讀 (TTS)
     function speakText(text, langCode) {
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
@@ -223,7 +218,6 @@
       if (lastTranslation) speakText(lastTranslation, lastTargetLang);
     });
 
-    // 查詢離線字典
     function findOfflineMatch(text, isChinese) {
       const clean = text.replace(/[？?！!。.,，\s]/g, '').toLowerCase();
       for (const p of OFFLINE_PHRASES) {
@@ -235,7 +229,6 @@
       return null;
     }
 
-    // 免費翻譯（優先查離線庫，再呼叫 MyMemory 免費介面）
     async function translateText(text) {
       const hasChinese = /[\u4e00-\u9fa5]/.test(text);
       const isSourceYue = currentMode === 'yue' ? true : (currentMode === 'tl' ? false : hasChinese);
@@ -274,8 +267,28 @@
       }
     }
 
-    // 初始化 Web Speech API
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    // 安全清除舊的語音辨識實例
+    function cleanupRecognition() {
+      if (recognition) {
+        recognition.onresult = null;
+        recognition.onerror = null;
+        recognition.onend = null;
+        try {
+          recognition.abort();
+        } catch (err) {}
+        recognition = null;
+      }
+    }
+
+    function resetButtonUI() {
+      isRecording = false;
+      activePointerId = null;
+      recordBtn.classList.remove('bg-red-500', 'recording-pulse');
+      recordBtn.classList.add('bg-indigo-600');
+      recordBtnLabel.textContent = '按住說話';
+    }
 
     function startRecording(e) {
       if (e) e.preventDefault();
@@ -286,27 +299,30 @@
         return;
       }
 
-      // 解鎖 iOS 語音播放權限
+      // 1. 先停止正在播放的語音，避免與麥克風衝突導致 aborted
       if ('speechSynthesis' in window) {
-        const silent = new SpeechSynthesisUtterance('');
-        window.speechSynthesis.speak(silent);
+        window.speechSynthesis.cancel();
       }
 
-      recognition = new SpeechRecognition();
-      // iOS Safari 相容設定：關閉連續辨識並改用標準 zh-HK 代碼
-      recognition.continuous = false;
-      recognition.interimResults = true;
-      recognition.lang = currentMode === 'tl' ? 'tl-PH' : 'zh-HK';
+      // 2. 確保上一次的語音辨識實例已徹底清除
+      cleanupRecognition();
 
-      lastTranscript = '';
+      activePointerId = e.pointerId;
       isRecording = true;
+      lastTranscript = '';
 
       recordBtn.classList.remove('bg-indigo-600');
       recordBtn.classList.add('bg-red-500', 'recording-pulse');
       recordBtnLabel.textContent = '正在聆聽...';
       statusMsg.textContent = '請說話，說完放開按鈕';
 
-      recognition.onresult = (event) => {
+      const instance = new SpeechRecognition();
+      instance.continuous = false;
+      instance.interimResults = true;
+      instance.lang = currentMode === 'tl' ? 'tl-PH' : 'zh-HK';
+      recognition = instance;
+
+      instance.onresult = (event) => {
         let finalStr = '';
         let interimStr = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
@@ -322,7 +338,9 @@
         }
       };
 
-      recognition.onerror = (event) => {
+      instance.onerror = (event) => {
+        // 忽略正常的 aborted 錯誤，避免干擾第二次使用
+        if (event.error === 'aborted') return;
         if (event.error === 'not-allowed') {
           statusMsg.textContent = '請允許瀏覽器使用麥克風權限。';
         } else if (event.error === 'no-speech') {
@@ -332,44 +350,50 @@
         }
       };
 
+      instance.onend = () => {
+        if (isRecording) {
+          resetButtonUI();
+        }
+      };
+
       try {
-        recognition.start();
+        instance.start();
       } catch (err) {
-        statusMsg.textContent = '無法啟動麥克風，請重新點擊。';
+        resetButtonUI();
+        statusMsg.textContent = '麥克風正在重啟，請再按一次。';
       }
     }
 
     function stopRecording(e) {
-      if (e) e.preventDefault();
+      if (e && activePointerId !== null && e.pointerId !== activePointerId) return;
       if (!isRecording) return;
-      isRecording = false;
 
-      recordBtn.classList.remove('bg-red-500', 'recording-pulse');
-      recordBtn.classList.add('bg-indigo-600');
-      recordBtnLabel.textContent = '按住說話';
+      const textToTranslate = lastTranscript;
+      resetButtonUI();
 
       if (recognition) {
+        const currentRec = recognition;
+        recognition = null;
         try {
-          recognition.stop();
+          currentRec.stop();
         } catch (err) {}
       }
 
       setTimeout(() => {
-        if (lastTranscript) {
-          translateText(lastTranscript);
+        const finalText = textToTranslate || lastTranscript;
+        if (finalText) {
+          translateText(finalText);
         } else {
           statusMsg.textContent = '未辨識到內容，請按住按鈕說大聲一點。';
         }
-      }, 300);
+      }, 250);
     }
 
-    // 綁定手機觸控與電腦滑鼠事件
-    recordBtn.addEventListener('mousedown', startRecording);
-    recordBtn.addEventListener('mouseup', stopRecording);
-    recordBtn.addEventListener('mouseleave', stopRecording);
-    recordBtn.addEventListener('touchstart', startRecording, { passive: false });
-    recordBtn.addEventListener('touchend', stopRecording, { passive: false });
-    recordBtn.addEventListener('touchcancel', stopRecording, { passive: false });
+    // 統一使用 Pointer Events，避免手機同時觸發 touch 與 mouse 事件
+    recordBtn.addEventListener('pointerdown', startRecording);
+    recordBtn.addEventListener('pointerup', stopRecording);
+    recordBtn.addEventListener('pointercancel', stopRecording);
+    recordBtn.addEventListener('pointerleave', stopRecording);
   </script>
 </body>
 </html>
