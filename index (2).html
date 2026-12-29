@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f9ff">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="粵菲通">
+  <meta name="description" content="粵語與菲律賓語（Tagalog）雙向語音翻譯，支援文字輸入及朗讀。">
+  <title>粵菲通 · 粵語 ↔ Tagalog</title>
+  <link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAMAAAAKE/YAAAACfFBMVEUmZPiex/+dufx5n/s0bvjh6v55oPt+tv/2+f////9DgPpalPx2nfu7zv0nZfhLf/nK2f1bivrw9f8pZvjx9v/2+f/z9/+CuP8oZfiEuf/u9P/y9/86c/ng6f7r8f8wa/gvavhOgfmu0f9kkPoraPiFuv+qwvzP3f6At/94n/t7ovtPivtXh/pCePmvxv0tafiYtvyhvPyOv//6+/+80P00b/gpaPhEefmxx/1djPqKvP9tl/oyb/nR3v5rlvrk7f4/dvlVhfqWxP+Us/xemPzK4f+nwfzi7v9ym/udx/+2y/1+o/vp8v+mzf99tP9ThPmx0v/Z6P/t8v9spv6QsPybx/9ok/rS5f81cvl/o/vn8f/c6v8ybfjm7f7J2f1Rg/mkvvyOrvvW6P/4+v+VtPw2cPlJfvnI1/2Twv+Rsfygyf/Y5P6Lvv/D3f93r/7o7/+bt/zd5/5IhPsvbvne7P+BpftGfPmzyf282f+Hu//W4v690P3+/v8mZfjH3/+RwP+4zP3V4f7P4/+21f9jnf1fjfp/t/9wqf6IvP/a5f70+P+MrPumwPys0P+WtPzX6P/0+P+41v+/2/96sv+ky/95sf9Xk/y62P/e6P6euvxnof1IfPnt8v6+0f1SjvzV5/+Nrvs4cfnT4P6FqPvD1P12nvurw/xfmf201P+Hqftclvxhj/pqlfo+dfnB0/2sxPyhyv9PgvkubPnl8P97s//Z5f6cufxDf/o8efpMiPtvmPrK2f5zm/vN4v86d/qbuPxln/1BfPq+0v3s9P9BffpvqP64zf38/f9YiPqKq/vR5P/I3/9qo/2GqPtVkPxFgfp0rP6Kr/zq8/+gu/xShtHQAAAACXBIWXMAAAsTAAALEwEAmpwYAAAGxUlEQVR4nO3c91cUVxTA8WtU3p0Q17i7ZymhBBHQIAI2UBDsBVCx9xoVey+xghoTXdvRGNFYotFYYtT0aqrppucfyqHsSpmZffPmvmXvSb6/7dsf5nM4OvPmzdsBZBggwwAZBsgwQIYBMgyQYYAMA2QYIMMAGQbIMECGATIMkGGADANkGCDDABkGyDBAhgEyDJBhgAwDZBggwwAZBsgwQIYB/nfQyTnFX626HRe5ytvLztetCXQ4urxfn6JEcFSvjGvdpnYcOrk40+cMHIZnFvs7BN11Wzq4KKVgatTR5XG9wGXLR3mjig5mLweC8rpFEb1pBBA1Pi1a6IpBVGaAopyooINHPXRmgPwdUUAH4ijJAOAr1I4OlBGbAWCZZnSwD70ZPIv1oo9qMAP4KnSid2gxA6Tv14feRHiua92KZF3owGTQVqUu9Hl9Zkis0YMu76IRDe8GtKB1nO1adEwH+pzruah9eQEN6EqZI99dNbDimuLNwX16dFq+xHHHP28YhpGmdpbJoEcvljhs3x8bzIZx8aqSehg5+ieJo15vMhvGCSX0b9ToVIlJdOKAEHqYEvouNXqsxEG7hMxGqhIadhGjHzhCd1VD/0OMHq6KHnLser8SyUWoMlp0Gqihff0aPy+UmwFcoEV/roguaB64JIX2+UnR2WroQeHzidxKyRpS9Cg19MzwyBUp9D1S9M9q6D7hkSek0HWk6Dlq6M4O0fdJ0W9GB11Iin7KgplZssIxOv1OSYYF+q+/taN9BQ0z0ZztjtCeJWgYxn5zdryorZ6iF9104TAu5jlBFzZ9DnQ3Rwsh+tcn60MPCYF+cIBetKd5oMYSLUTWwWRd6OwQaEC6PHpjaGBPijVaiJ3rgnrQNWHRdnl0XXikrx1aiE4PtaCfDh+/uzy6W3ikhz1aDJ3CEC0SvmCIFi/tY4gW4hFHdMJShmhxuIohWswIMkSLdRzRWVUM0eI4R3TvuZToS+HjD5dHN09nDcPIkESLakr0ldDhF3jk0ZWhAW8vWXSWnxC93Nt8/G0gj07f0DwwHWTRYgwhGnr4Gw+f7XFy5zL5YuPnCp88+h1KNAwvXJO6e6bDG9uUjbtS731mvtxtjk4KxvQSQrwpWsxTQ2+LDnq0Ofq0GnpJdNAvmqN7qqE3qqEfhEcKpNCvmaNnqKHHqqEnh0c6S6FfNkf3V0PXqKETjzQP+KV2ingmmaMPq6GnJqo9CRjR+AjX2CPznAmg1NwsEtTQWKSGhkXDGp7QPT6X2/axBVooosuUH8nlDVkhu/vwLDF6cTSeI35PjC6X+EedHkZvUjK/J4jRaLb01rbQDM4YqIT+lBwtc3U4EUK/rYSeRo5e8Gzko6bvajLvUNr3O1uQo/E5iePOvzHAMPzT1X7e8JYG9BEpyvy+ixQ3aG2ZpAGNJaC1eKEDfc7VT0QiNXuSFjQu02jeazErdY32XtCH3iw0oTFH4rSnVumr2tB4Q5PZZ31dcY+WOlk7b+9NoRPtPaQDfTaCOckdGpPv0JtzI5jFWpdo9GYSk/dejmQWtW7R6JVabZLOYzPlCDXBNRoxm/DMt+XXyGZxiwCNOWY7CJT6br2E2fYZqPyPKGVuYyTaYrF217atJOjQXhpXDc59Rc68U3Gpt035FOT1cmT79Ud59AbX5C/jJf/KDb1Ogn7DFbh0803pP3JDQwMk6G9tUbOftOiPzbmXR0+zn8+Z9AKSoO0Wfgf/bncLolDSQxq0zR7fb/6kJQtxEGnQlttlS7+mJou1fiK0xQKSJ/cDcrM4gERo823nn1g8fHDVGaRCm/0U46rFkyl31Xqp0MH2F8TEuLSTCfTmrHFIhV7QzpyxEBF/6U1tToq8WUwa3faXWfM/arpmPSJWJ51EOvTu1ubM1NAXs5IozTulNpvKoo+1JBftbvHN1v505pH224CcoltcEPOnt/7v7Z1IZT7zDJKiH2+KOfRhuy9nEf2xTyEtOvQYKKXY7Fv/6cMU6OPE6GDj0odvjtX7ZvzrRrpHdyJGo3fJ9pQy25fNjKuf4fJaU0uNlso/b8ypnhNXd7JtQoLK+p0+tFxV1Vbs5Fh+9dzcnuYX0sjTjg59X964iY7vwWPhJX/zJrRH74v9NxMubXeWrOfwOsVZKx2sK8XMOyCDB1rNAFYzeXFlYF+LGcBKJmhEf32WzIOW2EIjPryVFPmZRayhEasarzYJJ1mhEd+vHnnGbvtxTKKd9D86WgEyDJBhgAwDZBggwwAZBsgwQIYBMgyQYYAMA2QYIMMAGQbIMECGATIMkGGADANkGCDDABkGyDBAhgEyDDoaoNK/avPI3HVpgOIAAAAASUVORK5CYII=">
+  <link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAByFBMVEUmZPiApPtVkPwuafhCePn1+P+90P1+tv/2+f////9ZiPqWxP9RjPspZviVtPwnZfhmkvq3y/37/P/c5/5JfvlJffl2nfudx/+cufzz9/86cvnq8P8qZ/iCuP+Bt/+pzv/T4P70+P9DefmsxPw0bviDpvv8/f9Ykvy1yv1WkPxVhvp/t/+wx/1Uhfqt0P99tv9TjvzY6f97ovvW6P99tP/X4/6sxP17s//W4v7U4f7Q5P+iyv9zq/5yq/5DfvpEefmduvxqpP1vqP6axv/L3/9ok/rE3f/D3f+Wtfw2c/nB0/0zbvjy9v/x9v9ln/01cvnw9f8zcPnt8/9hjvpgjvq82f8yb/mMrPuLrPsvavjs8v9hm/2Ovv9clvy6zv2Or/yLvf+KvP9ZlPwubPm3zP1civota/m11P+Fuv+z0/+zyf3e6/+At//b6f+ky/9wnvubx/+bxv+buPz1+f/I3//G3v/w9v/u9P/s9P++2v/s8//n7f6JvP8saPhci/ri6v76+/85cfkwa/hXh/p+o/s+dfkoZfjN2/1kkPoxbPgraPieuvxWhvp5n/ukvvyFqPs/dvnn7v7H1/2at/xNgPmwxvzo7/5Rg/lfN2+ZAAAACXBIWXMAAAsTAAALEwEAmpwYAAABu0lEQVRIie3U6TdbQRjA4RdhZkQSJNZEShOprVRrK4pa2tpVS5WqLtTa2mpplVJbKUUp/66TSTLu3PsmJ/eDb94v95yZ33NzzmTOBapz4AZc+ylZn720GcTkJee0hQT2+w5QTe1wCGBNUucAYBkKCuxYDwCpwUAy3oMpEwcPTYEi9s+xJOJx8EoEJ+y//BMrKLgrgmgWA5ZT155YmEBBugQuGDsUC3MoeO3dch+d+UAsYxGwv7XGwfTkPAKivFt/2bkCZLN1t3c1jhg/BwEJLFEBzIzd9gHi/KoTkKkH4QFDAJA3aRjIZv8U4Lfn56oApFIFWvmBbJsUADb4W+AeB4UqYJP+B4OHxYuFQQ5SVKBJAnBw1cNjDowqUCD2d5lZuksfi1DQJe7Gr80dCeQSFNC3FkCnszwIoH1o/+mRrycNGkDrkL652t+TW1rQr8l7P5QEevJUC0r9WU0knzsD9aImJKNbC1p4/ryDYNOjvnyU0jIAcEQ0OrG+KgsBqQAjFZQWv9P2X0SvBJkvXPzZ/iTlfb4MRsP+eqct/FCeaTif+8VvY4TM6ACUfh/PmNUFKF1e0gmUcwNoGHMJC2RjqViax/kAAAAASUVORK5CYII=">
+  <!-- 本檔已內嵌 Tailwind CSS、圖案和程式，無需安裝套件。 -->
+  <style>
+/*! Tailwind CSS 3.4.17 | MIT License
+
+Copyright (c) Tailwind Labs, Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */
+*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.absolute{position:absolute}.relative{position:relative}.mx-auto{margin-left:auto;margin-right:auto}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-0{height:0}.w-0{width:0}.w-full{width:100%}.shrink-0{flex-shrink:0}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.place-items-center{place-items:center}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-2\.5{gap:.625rem}.overflow-hidden{overflow:hidden}.rounded-full{border-radius:9999px}.text-center{text-align:center}.text-xl{font-size:1.25rem;line-height:1.75rem}.font-bold{font-weight:700}.font-semibold{font-weight:600}
+  </style>
+  <style>
+:root {
+  color-scheme: light;
+  --blue: #235ff2;
+  --subtle: #64748d;
+  --paper: #f7f9ff;
+  --pad: clamp(16px, 5.2vw, 26px);
+  --size: clamp(110px, min(36vw, 17vh), 156px);
+  --card-h: clamp(122px, 17.1vh, 160px);
+  --gap: clamp(12px, 1.9vh, 18px);
+  --bar: clamp(12px, 2.7vh, 24px);
+  font-family: -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang HK","PingFang TC","Noto Sans CJK HK",Arial,sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+@supports (height: 100svh) {
+  :root {
+    --size: clamp(110px, min(36vw, 17svh), 156px);
+    --card-h: clamp(122px, 17.1svh, 160px);
+    --gap: clamp(12px, 1.9svh, 18px);
+    --bar: clamp(12px, 2.7svh, 24px);
+  }
+}
+[hidden] { display: none !important; }
+html { background: var(--paper); color: #172749; }
+body { margin: 0; background: linear-gradient(180deg, #f9faff 0%, #f4f8ff 48%, #f1f5fc 100%); }
+button {
+  color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+  transition: color .18s, background-color .2s, transform .16s;
+}
+button:disabled { cursor: default; }
+button:not(:disabled):active { transform: scale(.955); }
+button:focus-visible { outline: 3px solid #366eff; outline-offset: 3px; }
+#app {
+  max-width: 532px; min-height: 100vh; min-height: min(100dvh, 980px);
+  padding: calc(env(safe-area-inset-top, 0px) + var(--bar)) var(--pad)
+           calc(env(safe-area-inset-bottom, 0px) + clamp(20px, 4.2vh, 44px));
+}
+header { min-height: 44px; margin: 0 -7px 0 0; }
+h1 { font-size: 24px; letter-spacing: .025em; line-height: 1.2; }
+.tool { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; color: #3c4d69; }
+.line-icon { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.85; }
+.tool:active { background: #e5ecfc; }
+#autoRead[aria-pressed="true"] { color: var(--blue); }
+#modes {
+  margin-top: var(--bar); padding: 4px; background: #e9eef8; border-radius: 17px;
+  box-shadow: inset 0 1px 2px #2f4f8510;
+}
+#modes button {
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+  min-height: 44px; font-size: clamp(14px, 3.92vw, 16px); font-weight: 500;
+  border-radius: 13px; color: #53617b; white-space: nowrap;
+}
+#modes [aria-pressed="true"] {
+  background: #fff; color: var(--blue); font-weight: 650;
+  box-shadow: 0 1px 2px #1437720d, 0 3px 10px #425e8a17;
+}
+.spark { width: 17px; height: 17px; }
+.hero { flex: 1 0 auto; padding: 30px 0; gap: clamp(19px, 3vh, 32px); }
+.stage { height: calc(var(--size) + 46px); }
+#wave {
+  position: absolute; width: calc(100% + 2 * var(--pad)); height: 80%;
+  left: calc(-1 * var(--pad)); top: 10%; pointer-events: none;
+}
+.halo, .halo:before {
+  position: absolute; border-radius: 50%; inset: 0; margin: auto; pointer-events: none;
+}
+.halo {
+  width: calc(var(--size) + 51px); height: calc(var(--size) + 51px);
+  border: 1px solid rgba(91,151,255,.2); background: rgba(101,165,255,.072);
+}
+.halo:before {
+  content: ""; width: calc(var(--size) + 24px); height: calc(var(--size) + 24px);
+  background: #6da6ff26; box-shadow: 0 0 0 1px #4185ff21;
+}
+#talk {
+  width: var(--size); height: var(--size); color: white;
+  background: linear-gradient(145deg, #509fff -3%, #2a72ff 46%, #284ded 99%);
+  box-shadow: inset 0 2px 2px #ffffff4d, inset 0 -2px 3px #0b3de848,
+              0 11px 25px #194fe853, 0 3px 8px #2e72ff42;
+}
+#talk:focus-visible { outline-offset: 8px; }
+#mic { width: 37%; height: 44%; }
+#sendIcon { width: 46%; }
+#stopIcon { width: 30%; height: 30%; background: white; border-radius: 20%; }
+#busyIcon { width: 33%; height: 33%; border-radius: 50%; border: 4px solid #ffffff62; border-top-color: white; animation: spin .85s linear infinite; }
+[data-phase="listening"] #talk, [data-phase="opening"] #talk {
+  background: linear-gradient(145deg,#ff8666,#fa4760 70%,#f4395a);
+  box-shadow: inset 0 2px 2px #ffffff4d, 0 11px 25px #f93d5c45;
+}
+[data-phase="listening"] .halo, [data-phase="opening"] .halo {
+  background: #ff757516; border-color: #ff9baf5c;
+}
+[data-phase="listening"] .halo:before, [data-phase="opening"] .halo:before {
+  background: #ff758229; box-shadow: 0 0 0 1px #f9829233;
+}
+[data-phase="listening"] .halo { animation: pulse 1.7s ease-in-out infinite; }
+[data-phase="listening"] #curves { stroke: #f36d88; transform-origin: center; animation: flow 1.15s ease-in-out alternate infinite; }
+@keyframes pulse { 50% { transform: scale(1.1); } }
+@keyframes flow { from { transform: scaleY(.72); } to { transform: scaleY(1.26); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+.prompt { position: relative; padding-inline: 4px; }
+#headline { font-size: clamp(20px, 5.6vw, 24px); line-height: 1.4; letter-spacing: .022em; }
+#hint { color: var(--subtle); font-size: 15px; line-height: 1.55; margin-top: 6px; text-wrap: pretty; }
+.prompt.warn #hint { color: #a44224; }
+.cards { gap: var(--gap); }
+.card {
+  min-width: 0; min-height: var(--card-h); padding: 13px clamp(16px,5.1vw,23px) 16px;
+  border-radius: 23px; border: 1px solid #e1e7f3; background: #fff;
+  box-shadow: 0 5px 17px #25478309, 0 1px 3px #25478304;
+}
+.source-card:focus-within { border-color: #80a7ff; box-shadow: 0 0 0 3px #2563ff0e; }
+.target-card { background: linear-gradient(111deg, #e7f0ff, #e9efff); border-color: #d3e2ff; }
+.card-head { height: 40px; margin-bottom: 10px; }
+.card-head h2 { font-size: 17px; letter-spacing: .005em; }
+.flag {
+  width: 27px; height: 18px; border-radius: 4px; overflow: hidden; margin-right: 9px;
+  box-shadow: 0 0 0 .7px #3d52611a;
+}
+.kind { font-size: 14px; line-height: 1.1; font-weight: 500; color: #65738c; padding-left: 10px; margin-left: 10px; border-left: 1px solid #cdd7e9; }
+#type { color: #62728f; margin-right: -9px; }
+#type svg { width: 25px; height: 25px; stroke-width: 1.6; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border-radius: 18px; padding: 0 13px; font-weight: 600; font-size: 14px;
+  background: #fff; color: var(--blue); height: 34px; position: relative;
+  box-shadow: 0 1px 5px #2a62d510; white-space: nowrap;
+}
+.chip::before { content: ""; position: absolute; inset: -5px 0; }
+.chip:disabled { color: #5c79b6; background: #ffffffbc; }
+.chip .line-icon { width: 18px; height: 18px; stroke-width: 2; }
+#submitText { background: var(--blue); color: white; }
+#source, #output {
+  display: block; width: 100%; background: transparent; padding: 0; margin: 0;
+  font-size: clamp(18px, 5vw, 21px); font-weight: 500; line-height: 1.5;
+  overflow-wrap: anywhere; white-space: pre-wrap; letter-spacing: .005em;
+}
+#source { resize: none; outline: none; border: 0; border-radius: 0; appearance: none; -webkit-appearance:none; color: inherit; min-height: 3em; overflow-y: auto; }
+#source::placeholder { opacity: 1; color: #73839d; font-weight: 400; }
+#output { white-space: normal; }
+#translation { color: #123b94; font-size: 1.12em; font-weight: 600; white-space: pre-wrap; }
+#empty { color: #647b9f; font-weight: 400; }
+#audioNote { margin-top: 10px; font-size: 14px; color: #526681; }
+#toast {
+  position: fixed; z-index: 2; top: calc(env(safe-area-inset-top, 0px) + 70px); left: 50%;
+  transform: translateX(-50%); border-radius: 22px; padding: 10px 17px; color: white;
+  background: #172749eb; font-size: 14px; pointer-events: none; white-space: nowrap;
+}
+#guide {
+  width: min(93%,460px); margin: auto; max-height: 84vh; max-height: 84dvh;
+  padding: 18px 22px 26px; border-radius: 24px; border: none; color: inherit;
+  background: white; overflow: auto; overscroll-behavior: contain; box-shadow: 0 12px 70px #12244925;
+}
+#guide::backdrop { background: #18264570; }
+#guide[open] { display: block; position: fixed; inset: 0; z-index: 5; }
+#guide h3 { margin-top: 16px; font-weight: 650; font-size: 16px; color: #204ba6; }
+#guide p { margin-top: 5px; color: #465b76; font-size: 15px; line-height: 1.6; }
+#closeGuide { margin-right: -9px; }
+@media (max-height: 781px), (display-mode: standalone) and (max-height: 884px) {
+  :root { --bar: 14px; --gap: 12px; }
+  #app { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 18px); }
+  .hero { padding: 20px 0; gap: 15px; }
+  .card { padding-top: 10px; padding-bottom: 10px; min-height: min(var(--card-h), 131px); }
+  .card-head { margin-bottom: 5px; }
+}
+@media (max-height: 686px), (display-mode: standalone) and (max-height: 787px) {
+  :root { --bar: 9px; --size: 94px; --card-h: 108px; }
+  .hero { padding: 11px 0; gap: 9px; }
+  .stage { height: 132px; }
+  #hint { margin-top: 2px; font-size: 14px; }
+  #headline { font-size: 19px; }
+  #source, #output { font-size: 17px; }
+  #modes button { min-height: 39px; }
+  .card { padding-block: 7px; }
+  .card-head { margin-bottom: 2px; }
+  .halo { width: 133px; height: 133px; }
+  #app { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
+}
+@media (max-height: 589px) {
+  :root { --bar: 8px; --gap: 9px; }
+  #app { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 8px); }
+}
+@media (max-width: 355px) {
+  #modes button { gap: 3px; font-size: 13px; }
+  .spark { width: 15px; }
+  .chip { padding-inline: 10px; }
+  .kind { margin-left: 7px; padding-left: 7px; }
+  .card-head h2 { font-size: 16px; }
+}
+@media (min-width: 534px) {
+  #wave { -webkit-mask-image: linear-gradient(to right,transparent,#000 12% 88%,transparent); mask-image: linear-gradient(to right,transparent,#000 12% 88%,transparent); }
+}
+@media (min-height: 981px) {
+  body { min-height: 100vh; display: grid; align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+  </style>
+</head>
+<body>
+  <svg class="absolute h-0 w-0 overflow-hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <symbol id="sound" viewBox="0 0 24 24">
+        <path d="M11.1 4.4 5.7 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.7l5.4 4.6a.55.55 0 0 0 .9-.42V4.82a.55.55 0 0 0-.9-.42Z"/>
+        <path d="M15.6 8.5a5 5 0 0 1 0 7M18.7 5.5a9.1 9.1 0 0 1 0 13"/>
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24">
+        <path d="M11.1 4.4 5.7 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h2.7l5.4 4.6a.55.55 0 0 0 .9-.42V4.82a.55.55 0 0 0-.9-.42Z"/>
+        <path d="m16 9 6 6m0-6-6 6"/>
+      </symbol>
+      <symbol id="keyboard" viewBox="0 0 24 24">
+        <rect x="1.5" y="5" width="21" height="14" rx="3"/>
+        <path d="M5.3 9h.1m3.25 0h.1m3.25 0h.1m3.25 0h.1m3.25 0h.1M5.3 12.1h.1m3.25 0h.1m3.25 0h.1m3.25 0h.1m3.25 0h.1M8.6 15.3h6.8"/>
+      </symbol>
+      <symbol id="hk" viewBox="0 0 36 24">
+        <rect width="36" height="24" fill="#e52737"/>
+        <g fill="white">
+          <path id="petal" d="M18 12c-3.4-1.5-3.2-6.6 1.1-7.6-1.2 1.2.36 2.6-.15 4.26-.41 1.43-1.91 1.47-.95 3.34Z"/>
+          <use href="#petal" transform="rotate(72 18 12)"/><use href="#petal" transform="rotate(144 18 12)"/>
+          <use href="#petal" transform="rotate(216 18 12)"/><use href="#petal" transform="rotate(288 18 12)"/>
+        </g>
+        <g fill="#e52737">
+          <path id="bud" d="m17.45 6.85.2.53.56.04-.43.36.13.55-.46-.3-.48.3.14-.55-.43-.36.57-.04Z"/>
+          <use href="#bud" transform="rotate(72 18 12)"/><use href="#bud" transform="rotate(144 18 12)"/>
+          <use href="#bud" transform="rotate(216 18 12)"/><use href="#bud" transform="rotate(288 18 12)"/>
+        </g>
+      </symbol>
+      <symbol id="ph" viewBox="0 0 36 24">
+        <path fill="#1645ad" d="M0 0h36v12H0z"/><path fill="#e12137" d="M0 12h36v12H0z"/>
+        <path fill="white" d="M0 0 19 12 0 24Z"/><g fill="#ffbf00">
+          <circle cx="6.55" cy="12" r="2.5"/>
+          <path stroke="#ffbf00" stroke-width="1.15" d="M6.55 7.8v8.4m-4.2-4.2h8.4m-7.18-2.97 5.95 5.94m-5.95 0 5.95-5.94"/>
+          <path id="star" d="m2.18 2.75.38.91.99.08-.75.64.23.97-.85-.52-.85.52.23-.97-.75-.64.99-.08Z"/>
+          <use href="#star" y="15.86"/><use href="#star" x="12" y="7.93"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <main id="app" class="relative mx-auto flex w-full flex-col" data-phase="idle">
+    <header class="flex shrink-0 items-center justify-between">
+      <h1 class="flex items-center gap-2.5 font-bold">
+        <svg width="39" height="39" viewBox="0 0 44 44" aria-hidden="true"><path fill="#7eb6ff" d="M20 14h13a9.3 9.3 0 0 1 9.3 9.3v5.1a9.3 9.3 0 0 1-4.05 7.67l.47 4.35a1.05 1.05 0 0 1-1.53 1.06L30 37.7H20a9.3 9.3 0 0 1-9.3-9.3v-5.1A9.3 9.3 0 0 1 20 14Z"/>
+<path fill="#2664f8" d="M12.5 2.8h11.2c6.07 0 11 4.93 11 11v7.4c0 6.07-4.93 11-11 11h-7.9l-8.25 5.07a1.2 1.2 0 0 1-1.82-1.2l.58-5.76A11 11 0 0 1 1.5 21.2v-7.4c0-6.07 4.93-11 11-11Z"/>
+<path d="M9.5 15.75v3.65m5.7-8.6v13.55m5.7-11.3v9.05m5.7-6.35v3.65" fill="none" stroke="white" stroke-linecap="round" stroke-width="3.2"/></svg>
+        粵菲通
+      </h1>
+      <div class="flex items-center gap-1">
+        <button id="autoRead" class="tool" aria-label="自動朗讀譯文" aria-pressed="true" title="自動朗讀">
+          <svg class="line-icon" aria-hidden="true"><use href="#sound"/></svg>
+        </button>
+        <button id="info" class="tool" aria-label="使用說明" aria-haspopup="dialog" aria-controls="guide">
+          <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.25"/><path d="M9.3 9a2.8 2.8 0 0 1 5.55.5c0 2.31-2.85 2.18-2.85 4.2"/>
+            <circle fill="currentColor" stroke="none" cx="12" cy="16.9" r="1.08"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    <div id="modes" class="grid shrink-0 grid-cols-3" role="group" aria-label="說話模式">
+      <button data-mode="auto" aria-pressed="true">
+        <svg viewBox="0 0 20 20" class="spark" aria-hidden="true">
+          <path fill="currentColor" d="M7.85 2.73c.26-.81 1.4-.81 1.66 0l1.11 3.48a3.52 3.52 0 0 0 2.3 2.3l3.48 1.1c.8.26.81 1.4 0 1.66l-3.48 1.12a3.52 3.52 0 0 0-2.3 2.29l-1.1 3.49c-.27.8-1.41.8-1.67 0l-1.11-3.49a3.52 3.52 0 0 0-2.3-2.29L.96 11.27c-.81-.25-.81-1.4 0-1.66l3.48-1.1a3.52 3.52 0 0 0 2.3-2.3zM16 0l1.15 2.92L20 4.05l-2.85 1.12L16 8.05l-1.07-2.88L12 4.05l2.93-1.13z"/>
+        </svg>自動辨識
+      </button>
+      <button data-mode="hk" aria-pressed="false">我說粵語</button>
+      <button data-mode="ph" aria-pressed="false">對方菲語</button>
+    </div>
+    <section class="hero flex flex-col items-center justify-center text-center" aria-label="語音翻譯">
+      <div class="stage relative grid w-full place-items-center">
+        <svg id="wave" viewBox="0 0 440 152" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="ink" x1="0" x2="1" y1="0" y2="0">
+              <stop stop-color="#73c5ff" stop-opacity=".38"/><stop offset=".31" stop-color="#3082ff"/>
+              <stop offset=".59" stop-color="#3565ff"/><stop offset=".82" stop-color="#846cff"/>
+              <stop offset="1" stop-color="#80a4ff" stop-opacity=".46"/>
+            </linearGradient>
+          </defs>
+          <g id="curves" stroke="url(#ink)" fill="none" stroke-width=".95"></g>
+        </svg>
+        <span class="halo" aria-hidden="true"></span>
+        <button id="talk" class="relative grid place-items-center rounded-full" aria-label="點一下開始說話" aria-describedby="hint" aria-pressed="false">
+          <svg id="mic" viewBox="0 0 52 60" fill="none" stroke="currentColor" stroke-width="4.25" stroke-linecap="round" aria-hidden="true">
+            <rect x="15.6" y="4.2" width="20.8" height="33.7" rx="10.4"/>
+            <path d="M6.6 27.4a19.4 19.4 0 0 0 38.8 0M26 47v8.4M17.4 55.4h17.2"/>
+          </svg>
+          <span id="stopIcon" hidden aria-hidden="true"></span>
+          <svg id="sendIcon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" hidden aria-hidden="true">
+            <path d="M6 24h35M26 9l15 15-15 15"/>
+          </svg>
+          <span id="busyIcon" hidden aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="prompt" role="status" aria-live="polite" aria-atomic="true">
+        <h2 id="headline" class="font-bold">點一下開始說話</h2>
+        <p id="hint">先說粵語，說完再點一下翻譯</p>
+      </div>
+    </section>
+    <div class="cards grid shrink-0">
+      <section class="card source-card" aria-label="原文">
+        <div class="card-head flex items-center justify-between">
+          <h2 class="flex items-center font-semibold">
+            <svg class="flag" aria-hidden="true"><use id="fromFlag" href="#hk"/></svg>
+            <span id="fromName">粵語</span><span class="kind">原文</span>
+          </h2>
+          <button id="type" class="tool" aria-label="用鍵盤輸入原文">
+            <svg class="line-icon" aria-hidden="true"><use href="#keyboard"/></svg>
+          </button>
+          <button id="submitText" class="chip" hidden>翻譯
+            <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+          </button>
+        </div>
+        <textarea id="source" rows="2" lang="zh-HK" placeholder="說話或點此輸入文字" aria-label="輸入或修改原文" maxlength="1800" enterkeyhint="done" spellcheck="false" autocorrect="off"></textarea>
+      </section>
+      <section class="card target-card" aria-label="譯文">
+        <div class="card-head flex items-center justify-between">
+          <h2 class="flex items-center font-semibold">
+            <svg class="flag" aria-hidden="true"><use id="toFlag" href="#ph"/></svg>
+            <span id="toName" lang="tl">Tagalog</span><span class="kind">譯文</span>
+          </h2>
+          <button id="replay" class="chip" aria-label="重播譯文" disabled>
+            <svg class="line-icon" aria-hidden="true"><use href="#sound"/></svg>
+            <span>重播</span>
+          </button>
+        </div>
+        <div id="output" aria-live="polite" aria-atomic="true">
+          <p id="empty">譯文會顯示在這裡</p>
+          <p id="translation" lang="tl"></p>
+        </div>
+        <p id="audioNote" role="status" hidden></p>
+      </section>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+  <dialog id="guide" aria-labelledby="guideTitle">
+    <div class="flex items-center justify-between">
+      <h2 id="guideTitle" class="text-xl font-bold">使用說明</h2>
+      <button id="closeGuide" aria-label="關閉說明" class="tool">
+        <svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+      </button>
+    </div>
+    <h3>點一下說話，再點一下翻譯</h3>
+    <p>第一次請允許咪高峰及語音辨識。每次說一句短句。點原文可以修改，然後按「翻譯」。右上角的喇叭可開關自動朗讀。</p>
+    <h3>自動辨識怎樣運作？</h3>
+    <p>Safari 每次只聽一種語言。先聽粵語，翻譯後輪流切換。程式按辨識結果中的漢字或拉丁字母選擇翻譯方向。若同一人繼續說話或辨識不準，可直接指定語言。</p>
+    <h3 lang="tl">Para sa nagsasalita ng Tagalog</h3>
+    <p lang="tl">Piliin ang “對方菲語”. I-tap ang mikropono, magsalita, at i-tap ulit para isalin. Kung hindi gumana ang mikropono, i-type ang mensahe at pindutin ang “翻譯”.</p>
+    <h3>在 iPhone 上使用</h3>
+    <p>用 Safari 開啟 HTTPS 網址，按分享，再選「加入主畫面」。若主畫面無法收音，請直接用 Safari，檢查咪高峰權限及「設定 → 一般 → 鍵盤 → 啟用聽寫」。</p>
+    <p>語音支援視乎裝置與系統。若沒有菲語聽寫或朗讀，請用鍵盤輸入或閱讀譯文。香港中文的譯文可能是書面語。</p>
+    <h3>網絡與私隱</h3>
+    <p>語音由瀏覽器的語音服務處理，可能連接伺服器。翻譯時會把原文送往 MyMemory，免費服務有用量限制。請避免輸入敏感資料。本頁不會儲存對話紀錄。</p>
+  </dialog>
+  <script>
+(() => {
+  'use strict';
+
+  const $ = id => document.getElementById(id);
+  const show = (element, visible) => element.toggleAttribute('hidden', !visible);
+  const app = $('app'), talk = $('talk'), source = $('source'), output = $('translation');
+  const modes = Array.from(document.querySelectorAll('[data-mode]'));
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const synth = window.speechSynthesis;
+  const standalone = navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+  const langs = {
+    hk: { name: '粵語', label: '粵語', speech: 'zh-HK', api: 'zh-HK', html: 'zh-HK' },
+    ph: { name: 'Tagalog', label: '菲語', speech: 'tl-PH', api: 'tl', html: 'tl' }
+  };
+  const other = lang => lang === 'hk' ? 'ph' : 'hk';
+  let mode = 'auto', next = 'hk', from = 'hk', phase = 'idle';
+  let session = null, request = null, playing = null, autoRead = true, toastTimer;
+  const recognitionLang = { hk: 'zh-HK', ph: 'tl-PH' };
+  const expected = () => mode === 'auto' ? next : mode;
+
+  // 所有圖案都在本頁產生。聲波只作狀態提示，不會另行開啟咪高峰。
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24;
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d',
+      'M-4 ' + (67 + 26*t) +
+      ' C43 ' + (45 + 85*t) + ' 63 ' + (138 - 148*t) + ' 111 ' + (94 - 59*t) +
+      ' S170 ' + (11 + 127*t) + ' 220 76' +
+      ' C262 76 285 ' + (164 - 152*t) + ' 333 ' + (84 - 50*t) +
+      ' S403 ' + (34 + 114*t) + ' 444 ' + (83 - 18*t));
+    path.setAttribute('opacity', String(.19 + .4 * Math.pow(Math.cos(Math.PI * t), 4)));
+    $('curves').append(path);
+  }
+
+  // 內嵌主畫面資訊。網址按目前 GitHub Pages 子目錄建立。
+  if (location.protocol === 'https:' || location.protocol === 'http:') {
+    const manifest = document.createElement('link');
+    manifest.rel = 'manifest';
+    manifest.href = 'data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify({
+      name: '粵菲通', short_name: '粵菲通', lang: 'zh-HK', display: 'standalone',
+      start_url: location.origin + location.pathname, scope: new URL('.', location.href).href,
+      background_color: '#f7f9ff', theme_color: '#f7f9ff',
+      icons: [{ src: document.querySelector('[rel="apple-touch-icon"]').href, sizes: '180x180', type: 'image/png' }]
+    }));
+    document.head.append(manifest);
+  }
+
+  // Web Speech 每次只接受一個 lang。先估計下一位說話者，再按結果判斷翻譯方向。
+  function direction(text, fallback) {
+    if (mode !== 'auto') return mode;
+    if (/[\u3400-\u9fff\uf900-\ufaff]/.test(text)) return 'hk';
+    if (/[a-zA-ZÀ-ÖØ-öø-ÿ]/.test(text)) return 'ph';
+    return fallback;
+  }
+
+  function setCards(lang) {
+    from = lang;
+    const to = other(lang);
+    for (const [key, id] of [['from', from], ['to', to]]) {
+      $(key + 'Flag').setAttribute('href', '#' + id);
+      $(key + 'Name').textContent = langs[id].name;
+      $(key + 'Name').lang = langs[id].html;
+    }
+    source.lang = langs[from].html;
+    source.placeholder = from === 'ph' ? 'Magsalita o mag-type dito' : '說話或點此輸入文字';
+    output.lang = langs[to].html;
+  }
+
+  function resizeSource() {
+    source.style.height = 'auto';
+    const line = parseFloat(getComputedStyle(source).lineHeight);
+    source.style.height = Math.min(Math.max(source.scrollHeight, line * 2), line * 6) + 'px';
+  }
+
+  function toast(message) {
+    clearTimeout(toastTimer);
+    $('toast').textContent = message;
+    show($('toast'), true);
+    toastTimer = setTimeout(() => show($('toast'), false), 1800);
+  }
+
+  function audioNote(message = '') {
+    $('audioNote').textContent = message;
+    show($('audioNote'), !!message);
+  }
+
+  function clearOutput() {
+    output.textContent = '';
+    $('empty').textContent = '譯文會顯示在這裡';
+    show($('empty'), true);
+    audioNote();
+  }
+
+  function render(state, warning = '') {
+    phase = state;
+    app.dataset.phase = state;
+    const active = state === 'opening' || state === 'listening';
+    const busy = state === 'finishing' || state === 'translating';
+    const ready = state === 'ready';
+    const name = langs[expected()].label;
+    const hints = {
+      idle: ['點一下開始說話', mode === 'auto'
+        ? ((output.textContent ? '接著說' : '先說') + name + '，說完再點一下翻譯')
+        : (mode === 'hk' ? '說完粵語，再點一下翻譯' : 'I-tap, magsalita, at i-tap ulit para isalin.')],
+      opening: ['正在開啟咪高峰…', '請允許語音辨識及咪高峰權限'],
+      listening: ['正在聆聽' + name + '…', expected() === 'ph' ? 'I-tap ulit para isalin.' : '說完再點一下，停止並翻譯'],
+      finishing: ['正在整理原文…', '請稍候'],
+      ready: ['點一下翻譯', '收音已結束，也可以先修改原文'],
+      translating: ['正在翻譯…', langs[from].name + ' → ' + langs[other(from)].name]
+    };
+    const [title, hint] = hints[state];
+    $('headline').textContent = title;
+    $('hint').textContent = warning || hint;
+    $('headline').parentElement.classList.toggle('warn', !!warning);
+    talk.setAttribute('aria-pressed', String(active));
+    talk.setAttribute('aria-label', active ? '停止並翻譯' : title);
+    talk.disabled = busy;
+    show($('mic'), state === 'idle');
+    show($('stopIcon'), active);
+    show($('busyIcon'), busy);
+    show($('sendIcon'), ready);
+    source.readOnly = active || state === 'finishing';
+    $('type').disabled = source.readOnly;
+    const canSubmit = !!source.value.trim() && !output.textContent && !busy && !active;
+    show($('type'), !canSubmit);
+    show($('submitText'), canSubmit);
+    $('submitText').disabled = !canSubmit;
+    $('replay').disabled = !output.textContent || active || busy;
+    $('empty').textContent = state === 'translating' ? '正在翻譯…' : '譯文會顯示在這裡';
+    $('output').setAttribute('aria-busy', String(state === 'translating'));
+    for (const button of modes) button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+
+  // 朗讀和收音互斥。保留 utterance 的參照，取消後忽略遲來的事件。
+  function voices() {
+    try { return synth ? synth.getVoices() : []; } catch { return []; }
+  }
+  function chooseVoice(list, lang) {
+    const tags = lang === 'ph' ? ['tl-ph','fil-ph','tl','fil'] : ['zh-hk','yue-hant-hk','yue-hk','zh-hant-hk','yue'];
+    const code = v => (v.lang || '').replace(/_/g, '-').toLowerCase();
+    for (const tag of tags) {
+      const match = list.find(v => code(v) === tag);
+      if (match) return match;
+    }
+    return list.find(v => (lang === 'ph' ? /^(tl|fil)-/ : /^yue-/).test(code(v)));
+  }
+  function resetPlayer() {
+    if (playing) {
+      clearTimeout(playing.timer);
+      playing.utterance.onstart = playing.utterance.onend = playing.utterance.onerror = null;
+      playing = null;
+    }
+    $('replay').querySelector('span').textContent = '重播';
+    $('replay').setAttribute('aria-label', '重播譯文');
+  }
+  function stopAudio() {
+    const wasPlaying = !!playing;
+    resetPlayer();
+    try { if (synth && (wasPlaying || synth.speaking || synth.pending)) synth.cancel(); } catch {}
+  }
+  function speak(automatic) {
+    if (!output.textContent || phase !== 'idle' || document.hidden) return;
+    stopAudio();
+    audioNote();
+    const lang = other(from), list = voices(), voice = chooseVoice(list, lang);
+    if (!synth || !window.SpeechSynthesisUtterance) return audioNote('這個瀏覽器未提供語音朗讀。');
+    if (list.length && !voice) return audioNote('裝置未提供' + langs[lang].label + '語音，請直接閱讀譯文。');
+    const fail = automatic ? '未能自動朗讀，請點「重播」。' : '朗讀失敗，請檢查裝置的語音及音量設定。';
+    try {
+      const utterance = new SpeechSynthesisUtterance(output.textContent);
+      if (voice) utterance.voice = voice;
+      utterance.lang = langs[lang].speech;
+      utterance.rate = 0.94;
+      const track = playing = { utterance, timer: null };
+      const finish = message => {
+        if (playing !== track) return;
+        resetPlayer();
+        audioNote(message);
+      };
+      utterance.onstart = () => {
+        if (playing !== track) return;
+        clearTimeout(track.timer);
+        $('replay').querySelector('span').textContent = '停止';
+        $('replay').setAttribute('aria-label', '停止朗讀');
+        track.timer = setTimeout(() => {
+          if (playing === track) stopAudio();
+        }, Math.max(30000, utterance.text.length * 650));
+      };
+      utterance.onend = () => finish('');
+      utterance.onerror = () => finish(fail);
+      track.timer = setTimeout(() => {
+        if (playing !== track) return;
+        stopAudio();
+        audioNote(fail);
+      }, 4200);
+      if (synth.paused) synth.resume();
+      synth.speak(utterance);
+    } catch { stopAudio(); audioNote(fail); }
+  }
+  voices();
+  $('autoRead').onclick = () => {
+    autoRead = !autoRead;
+    if (!autoRead) stopAudio();
+    $('autoRead').setAttribute('aria-pressed', String(autoRead));
+    $('autoRead').querySelector('use').setAttribute('href', autoRead ? '#sound' : '#mute');
+    toast(autoRead ? '已開啟自動朗讀' : '已關閉自動朗讀');
+  };
+  $('replay').onclick = () => {
+    if (playing && synth && synth.speaking) stopAudio();
+    else speak(false);
+  };
+
+  // 每次 GET 限制為 500 個 UTF-8 位元組，優先在標點或詞界切開。
+  function segments(text) {
+    const chars = Array.from(text.replace(/\s+/g, ' ').trim());
+    const encoder = new TextEncoder(), parts = [];
+    for (let start = 0; start < chars.length;) {
+      let bytes = 0, end = start, split = -1;
+      while (end < chars.length) {
+        bytes += encoder.encode(chars[end]).length;
+        if (bytes > 500) break;
+        if (/[。！？；，、.!?,;\s]/.test(chars[end])) split = end + 1;
+        end++;
+      }
+      if (end < chars.length && split > start) end = split;
+      const part = chars.slice(start, end).join('').trim();
+      if (part) parts.push(part);
+      start = end;
+    }
+    return parts;
+  }
+  function cancelTranslation() {
+    if (!request) return;
+    const old = request;
+    request = null;
+    clearTimeout(old.timer);
+    old.controller.abort();
+  }
+  function plainText(text) {
+    const entities = { amp:'&', lt:'<', gt:'>', quot:'"', apos:"'", nbsp:' ' };
+    return text.replace(/&(amp|lt|gt|quot|apos|nbsp|#\d{1,7}|#x[a-f\d]{1,6});/gi, (match, code) => {
+      if (code[0] !== '#') return entities[code.toLowerCase()];
+      const n = code[1].toLowerCase() === 'x' ? parseInt(code.slice(2),16) : Number(code.slice(1));
+      return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : match;
+    });
+  }
+  class TranslationError extends Error {}
+  async function fetchPart(part, pair, job) {
+    const url = new URL('https://api.mymemory.translated.net/get');
+    url.searchParams.set('q', part);
+    url.searchParams.set('langpair', pair);
+    let data;
+    const quota = 'MyMemory 免費用量已達上限，請稍後再試。';
+    const failure = '翻譯服務暫時無法使用，請稍後按「翻譯」重試。';
+    job.timer = setTimeout(() => {
+      if (request === job) { job.timedOut = true; job.controller.abort(); }
+    }, 14000);
+    try {
+      const res = await fetch(url.href, {
+        signal: job.controller.signal, cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer'
+      });
+      if (res.status === 429) throw new TranslationError(quota);
+      if (!res.ok) throw new TranslationError(failure);
+      data = await res.json();
+    } finally { clearTimeout(job.timer); }
+    const status = Number(data?.responseStatus ?? 200);
+    const raw = data?.responseData?.translatedText;
+    const text = typeof raw === 'string' ? raw.trim() : '';
+    const details = String(data?.responseDetails || '') + ' ' + text;
+    if (status === 429 || data?.quotaFinished === true || /used all available free translations|daily limit exceeded/i.test(details)) {
+      throw new TranslationError(quota);
+    }
+    if (/invalid (source|target) language|invalid language pair|is not a valid (source|target) language|unsupported language/i.test(details)) {
+      throw new TranslationError('MyMemory 暫不支援這個翻譯方向，請稍後再試。');
+    }
+    if (status !== 200 || !text || /^(MYMEMORY (WARNING|ERROR)|QUERY LENGTH LIMIT|INVALID LANGUAGE PAIR|NO TRANSLATION FOUND|PLEASE SELECT TWO DISTINCT LANGUAGES)/i.test(text)) {
+      throw new TranslationError(failure);
+    }
+    return plainText(text);
+  }
+  async function translate() {
+    const text = source.value.trim();
+    if (!text || session || request) return;
+    source.blur();
+    stopAudio();
+    clearOutput();
+    setCards(direction(text, from));
+    const src = from, dst = other(src);
+    const pair = langs[src].api + '|' + langs[dst].api;
+    const parts = segments(text);
+    if (parts.length > 4) return render('idle', '原文較長，請拆成短句再翻譯。');
+    const job = request = { controller: new AbortController(), timer: null, timedOut: false };
+    render('translating');
+    try {
+      const translated = [];
+      for (const part of parts) {
+        const result = await fetchPart(part, pair, job);
+        if (request !== job) return;
+        translated.push(result);
+      }
+      request = null;
+      output.textContent = translated.join(dst === 'hk' ? '' : ' ');
+      show($('empty'), false);
+      if (mode === 'auto') next = dst;
+      render('idle');
+      if (autoRead) speak(true);
+    } catch (error) {
+      if (request !== job) return;
+      request = null;
+      render('idle', job.timedOut ? '翻譯逾時，請按「翻譯」重試。'
+        : error instanceof TranslationError ? error.message : '未能連接 MyMemory，請檢查網絡後再按「翻譯」。');
+    }
+  }
+
+  // 一輪說話只配一個辨識器。所有回呼先核對所屬輪次，舊事件不會改寫新內容。
+  function release(turn, abort) {
+    if (!turn || session !== turn) return;
+    session = null;
+    clearTimeout(turn.startTimer);
+    clearTimeout(turn.maxTimer);
+    clearTimeout(turn.stopTimer);
+    const rec = turn.rec;
+    rec.onstart = rec.onaudiostart = rec.onresult = rec.onerror = rec.onend = null;
+    if (abort) { try { rec.abort(); } catch {} }
+  }
+  function finishTurn(turn, abort = false, warning = '') {
+    if (session !== turn) return;
+    const submitted = turn.stopping;
+    release(turn, abort);
+    if (!turn.text) {
+      if (!source.value.trim()) setCards(expected());
+      render('idle', warning || '未聽到說話，請再試一次或輸入文字。');
+      return;
+    }
+    source.value = turn.text;
+    resizeSource();
+    setCards(direction(turn.text, turn.lang));
+    if (submitted && !warning) {
+      translate();
+    } else {
+      // Safari 可能在短暫停頓時自行結束。保留文字，等使用者按第二下才送出。
+      render('ready', warning);
+    }
+  }
+  function stopTurn() {
+    const turn = session;
+    if (!turn || turn.stopping) return;
+    turn.stopping = true;
+    clearTimeout(turn.startTimer);
+    clearTimeout(turn.maxTimer);
+    render('finishing');
+    // stop() 之後仍接收最後的 onresult。缺少 onend 時強制釋放並用最後的結果。
+    turn.stopTimer = setTimeout(() => finishTurn(turn, true), 2000);
+    try { turn.rec.stop(); }
+    catch { finishTurn(turn, true); }
+  }
+  function speechError(turn, code) {
+    if (turn !== session) return;
+    if (turn.stopping && ['aborted','no-speech','network'].includes(code)) {
+      finishTurn(turn, true);
+      return;
+    }
+    const useSafari = '請直接用 Safari 開啟網頁，或在原文卡輸入文字。';
+    const reasons = {
+      'not-allowed': standalone ? useSafari : '請允許咪高峰及語音辨識，並在 iPhone 設定啟用聽寫。',
+      'service-not-allowed': standalone ? useSafari : '請用 Safari 開啟網頁，並檢查語音辨識權限。',
+      'audio-capture': '無法使用咪高峰。請結束通話或關閉其他收音程式再試。',
+      'no-speech': '未聽到說話，請再試一次或輸入文字。',
+      'network': '語音服務連線失敗，請檢查網絡或輸入文字。',
+      'aborted': '收音已中斷，請再試一次。',
+      'language-not-supported': '裝置不支援' + langs[turn.lang].label + '辨識，請在原文卡輸入文字。'
+    };
+    if (code === 'language-not-supported' && recognitionLang[turn.lang] === langs[turn.lang].speech) {
+      // 只在使用者下次再點時嘗試另一個地區標籤。
+      recognitionLang[turn.lang] = turn.lang === 'ph' ? 'fil-PH' : 'yue-Hant-HK';
+      reasons[code] = '裝置不支援目前的語言設定。再點一次試用另一個語言代碼，或直接輸入文字。';
+    }
+    finishTurn(turn, true, reasons[code] || '無法啟動語音辨識，請再試一次或輸入文字。');
+  }
+  function startTurn() {
+    if (session || request) return;
+    source.blur();
+    stopAudio();
+    if (!window.isSecureContext || location.protocol === 'file:') {
+      return render('idle', '請用 Safari 開啟 GitHub Pages 的 HTTPS 網址，或直接輸入文字。');
+    }
+    if (!Recognition) {
+      return render('idle', standalone ? '主畫面模式未能收音，請直接用 Safari 開啟。'
+        : '這個瀏覽器不支援語音辨識。請用 Safari 或輸入文字。');
+    }
+    const lang = expected();
+    let rec;
+    try { rec = new Recognition(); }
+    catch { return render('idle', '未能建立語音辨識，請用 Safari 開啟或輸入文字。'); }
+    const turn = session = { rec, lang, text: '', started: false, stopping: false };
+    function started() {
+      if (session !== turn || turn.started || turn.stopping) return;
+      turn.started = true;
+      clearTimeout(turn.startTimer);
+      source.value = '';
+      clearOutput();
+      setCards(lang);
+      resizeSource();
+      render('listening');
+      // 限制單次收音，避免瀏覽器沒有送出任何結束事件而一直佔用咪高峰。
+      turn.maxTimer = setTimeout(() => {
+        if (session === turn) finishTurn(turn, true, turn.text ? '已停止收音，請點一下翻譯。' : '收音逾時，請再試一次。');
+      }, 60000);
+    }
+    try {
+      rec.lang = recognitionLang[lang];
+      rec.continuous = true;
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      rec.onstart = rec.onaudiostart = started;
+      rec.onresult = event => {
+        if (session !== turn) return;
+        started();
+        // 從整份 results 重建快照，避免把暫定文字和最終版本重複串接。
+        let snapshot = '';
+        for (let i = 0; i < event.results.length; i++) {
+          const part = event.results[i][0]?.transcript?.trim();
+          if (!part) continue;
+          if (snapshot && (lang === 'ph' || /[a-z0-9]$/i.test(snapshot) && /^[a-z0-9]/i.test(part))) snapshot += ' ';
+          snapshot += part;
+        }
+        if (snapshot) {
+          if (!turn.started) { clearOutput(); setCards(lang); }
+          turn.text = source.value = snapshot;
+          resizeSource();
+          source.scrollTop = source.scrollHeight;
+        }
+      };
+      rec.onerror = event => speechError(turn, event.error);
+      rec.onend = () => finishTurn(turn);
+      render('opening');
+      turn.startTimer = setTimeout(() => {
+        if (session === turn) finishTurn(turn, true, standalone
+          ? '主畫面收音逾時，請直接用 Safari 開啟。'
+          : '咪高峰沒有回應，請檢查權限後再點一次。');
+      }, 12000);
+      // 必須直接從按鈕事件啟動，不在 onend 自動重開，也不重用舊物件。
+      rec.start();
+    } catch (err) {
+      speechError(turn, err.name === 'NotAllowedError' ? 'not-allowed' : 'start-failed');
+    }
+  }
+
+  talk.onclick = () => {
+    if (phase === 'ready') translate();
+    else if (phase === 'idle') startTurn();
+    else if (phase === 'opening' || phase === 'listening') stopTurn();
+  };
+  for (const button of modes) {
+    button.onclick = () => {
+      if (button.dataset.mode === mode) return;
+      stopAudio();
+      release(session, true);
+      cancelTranslation();
+      mode = button.dataset.mode;
+      if (mode === 'auto') next = 'hk';
+      // 保留上一句的原文和譯文配對，下一輪才換標籤。
+      if (!output.textContent) setCards(direction(source.value, expected()));
+      render('idle');
+    };
+  }
+  $('type').onclick = () => {
+    if (source.readOnly) return;
+    source.focus();
+    if (source.value && output.textContent) source.select();
+  };
+  source.oninput = () => {
+    if (source.readOnly) return;
+    stopAudio();
+    cancelTranslation();
+    clearOutput();
+    setCards(direction(source.value, expected()));
+    resizeSource();
+    render('idle');
+  };
+  source.onkeydown = e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      if (source.value.trim() && !output.textContent) translate();
+      else source.blur();
+    }
+  };
+  $('submitText').onclick = translate;
+
+  // 進入背景、返回快取頁面或打開說明時，結束所有收音及未完成的工作。
+  function suspend() {
+    stopAudio();
+    const wasWorking = !!session || !!request;
+    release(session, true);
+    cancelTranslation();
+    if (wasWorking) {
+      if (!output.textContent) setCards(direction(source.value, expected()));
+      render('idle', '已暫停。可重新說話或翻譯保留的原文。');
+    }
+  }
+  window.addEventListener('pagehide', suspend);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) suspend(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) { suspend(); resizeSource(); } });
+  window.addEventListener('resize', resizeSource);
+  $('info').onclick = () => {
+    suspend();
+    if ($('guide').showModal) $('guide').showModal();
+    else $('guide').setAttribute('open', '');
+  };
+  function closeGuide() {
+    if ($('guide').close) $('guide').close();
+    else $('guide').removeAttribute('open');
+    $('info').focus();
+  }
+  $('closeGuide').onclick = closeGuide;
+  $('guide').onclick = e => {
+    const r = $('guide').getBoundingClientRect();
+    if (e.target === $('guide') && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom)) closeGuide();
+  };
+  setCards(expected());
+  render('idle');
+  resizeSource();
+})();
+  </script>
+</body>
+</html>
